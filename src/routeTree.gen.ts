@@ -29,6 +29,7 @@ import { Route as ThForwardDeployedAiRouteImport } from './routes/th/forward-dep
 import { Route as ThContactRouteImport } from './routes/th/contact'
 import { Route as ThAboutRouteImport } from './routes/th/about'
 import { Route as TeamMemberRouteImport } from './routes/team/$member'
+import { Route as PitchSlugRouteImport } from './routes/pitch/$slug'
 import { Route as EnVenturesRouteImport } from './routes/en/ventures'
 import { Route as EnServicesRouteImport } from './routes/en/services'
 import { Route as EnIndustriesRouteImport } from './routes/en/industries'
@@ -139,6 +140,11 @@ const TeamMemberRoute = TeamMemberRouteImport.update({
   path: '/team/$member',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PitchSlugRoute = PitchSlugRouteImport.update({
+  id: '/pitch/$slug',
+  path: '/pitch/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnVenturesRoute = EnVenturesRouteImport.update({
   id: '/en/ventures',
   path: '/en/ventures',
@@ -202,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/en/industries': typeof EnIndustriesRoute
   '/en/services': typeof EnServicesRoute
   '/en/ventures': typeof EnVenturesRoute
+  '/pitch/$slug': typeof PitchSlugRoute
   '/team/$member': typeof TeamMemberRoute
   '/th/about': typeof ThAboutRoute
   '/th/contact': typeof ThContactRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/en/industries': typeof EnIndustriesRoute
   '/en/services': typeof EnServicesRoute
   '/en/ventures': typeof EnVenturesRoute
+  '/pitch/$slug': typeof PitchSlugRoute
   '/team/$member': typeof TeamMemberRoute
   '/th/about': typeof ThAboutRoute
   '/th/contact': typeof ThContactRoute
@@ -265,6 +273,7 @@ export interface FileRoutesById {
   '/en/industries': typeof EnIndustriesRoute
   '/en/services': typeof EnServicesRoute
   '/en/ventures': typeof EnVenturesRoute
+  '/pitch/$slug': typeof PitchSlugRoute
   '/team/$member': typeof TeamMemberRoute
   '/th/about': typeof ThAboutRoute
   '/th/contact': typeof ThContactRoute
@@ -298,6 +307,7 @@ export interface FileRouteTypes {
     | '/en/industries'
     | '/en/services'
     | '/en/ventures'
+    | '/pitch/$slug'
     | '/team/$member'
     | '/th/about'
     | '/th/contact'
@@ -329,6 +339,7 @@ export interface FileRouteTypes {
     | '/en/industries'
     | '/en/services'
     | '/en/ventures'
+    | '/pitch/$slug'
     | '/team/$member'
     | '/th/about'
     | '/th/contact'
@@ -360,6 +371,7 @@ export interface FileRouteTypes {
     | '/en/industries'
     | '/en/services'
     | '/en/ventures'
+    | '/pitch/$slug'
     | '/team/$member'
     | '/th/about'
     | '/th/contact'
@@ -392,6 +404,7 @@ export interface RootRouteChildren {
   EnIndustriesRoute: typeof EnIndustriesRoute
   EnServicesRoute: typeof EnServicesRoute
   EnVenturesRoute: typeof EnVenturesRoute
+  PitchSlugRoute: typeof PitchSlugRoute
   TeamMemberRoute: typeof TeamMemberRoute
   ThAboutRoute: typeof ThAboutRoute
   ThContactRoute: typeof ThContactRoute
@@ -549,6 +562,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamMemberRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pitch/$slug': {
+      id: '/pitch/$slug'
+      path: '/pitch/$slug'
+      fullPath: '/pitch/$slug'
+      preLoaderRoute: typeof PitchSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/ventures': {
       id: '/en/ventures'
       path: '/en/ventures'
@@ -632,6 +652,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnIndustriesRoute: EnIndustriesRoute,
   EnServicesRoute: EnServicesRoute,
   EnVenturesRoute: EnVenturesRoute,
+  PitchSlugRoute: PitchSlugRoute,
   TeamMemberRoute: TeamMemberRoute,
   ThAboutRoute: ThAboutRoute,
   ThContactRoute: ThContactRoute,
