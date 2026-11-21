@@ -21,6 +21,7 @@ import {
   PrimaryButton,
   Section,
 } from "@/components/site/Shell";
+import { OtherServices, ServiceFaq } from "@/components/site/ServiceBlocks";
 import { num } from "@/lib/site-content";
 import { useT } from "@/lib/i18n";
 import heroImage from "@/assets/workshop/step-build.jpg";
@@ -46,7 +47,9 @@ export function FdePage() {
       >
         <div className="flex flex-wrap gap-3">
           <PrimaryButton to="/contact">{p.ctaPrimary}</PrimaryButton>
-          <GhostButton to="/forward-deployed-ai" hash="how">{p.ctaSecondary}</GhostButton>
+          <GhostButton to="/services/forward-deployed-ai" hash="how">
+            {p.ctaSecondary}
+          </GhostButton>
         </div>
       </PageHero>
       <PlainEnglish />
@@ -55,6 +58,8 @@ export function FdePage() {
       <WhatWeBuild />
       <Example />
       <Engagement />
+      <ServiceFaq service="build" />
+      <OtherServices current="build" />
       <CtaBand image={ctaCity} titleA={p.ctaTitleA} titleB={p.ctaTitleB} button={p.ctaButton} />
     </PageShell>
   );
@@ -113,7 +118,9 @@ function WhyPilotsStall() {
           return (
             <div key={item.title} className="rounded-3xl border border-border/80 bg-card p-6">
               <Icon className="h-6 w-6 text-brand" />
-              <div className="font-display mt-4 text-lg font-extrabold text-foreground">{item.title}</div>
+              <div className="font-display mt-4 text-lg font-extrabold text-foreground">
+                {item.title}
+              </div>
               <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
             </div>
           );
@@ -140,7 +147,9 @@ function HowWeWork() {
         {p.how.map((step, i) => (
           <li key={step.title} className="relative rounded-3xl border border-border/80 bg-card p-6">
             <div className="text-4xl font-light text-brand">{num(i)}</div>
-            <div className="font-display mt-3 text-lg font-extrabold uppercase text-foreground">{step.title}</div>
+            <div className="font-display mt-3 text-lg font-extrabold uppercase text-foreground">
+              {step.title}
+            </div>
             <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
             {i < p.how.length - 1 && (
               <ArrowRight className="absolute -right-3.5 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-brand md:block" />
@@ -170,7 +179,10 @@ function WhatWeBuild() {
         {p.builds.map((b, i) => {
           const Icon = BUILD_ICONS[i];
           return (
-            <div key={b.title} className="flex gap-5 rounded-3xl border border-border/80 bg-card p-7">
+            <div
+              key={b.title}
+              className="flex gap-5 rounded-3xl border border-border/80 bg-card p-7"
+            >
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-secondary text-brand">
                 <Icon className="h-6 w-6" />
               </div>
@@ -187,7 +199,10 @@ function WhatWeBuild() {
           {p.proofLabel}
         </span>
         {PROOF.map((name) => (
-          <span key={name} className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold text-foreground">
+          <span
+            key={name}
+            className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-semibold text-foreground"
+          >
             {name}
           </span>
         ))}
@@ -213,9 +228,14 @@ function Example() {
         </div>
         <ol className="mt-10 grid gap-4 md:grid-cols-4">
           {p.example.map((e, i) => (
-            <li key={e.stage} className="relative rounded-2xl border border-white/10 bg-white/5 p-6">
+            <li
+              key={e.stage}
+              className="relative rounded-2xl border border-white/10 bg-white/5 p-6"
+            >
               <div className="text-2xl font-light text-[color:var(--brand-lilac)]">{num(i)}</div>
-              <div className="font-display mt-2 font-extrabold uppercase tracking-wide">{e.stage}</div>
+              <div className="font-display mt-2 font-extrabold uppercase tracking-wide">
+                {e.stage}
+              </div>
               <p className="mt-2 text-sm text-white/70">{e.body}</p>
               {i < p.example.length - 1 && (
                 <ArrowRight className="absolute -right-3.5 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-[color:var(--brand-lilac)] md:block" />
@@ -234,7 +254,9 @@ function Engagement() {
     <Section eyebrow={p.engageEyebrow} title={p.engageTitle}>
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="rounded-[2rem] border-2 border-[color:var(--brand-violet)]/40 bg-card p-8 shadow-glow md:p-10">
-          <div className="eyebrow text-xs font-semibold uppercase tracking-[0.2em] text-brand">{p.sprintLabel}</div>
+          <div className="eyebrow text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+            {p.sprintLabel}
+          </div>
           <p className="mt-3 text-xl font-semibold text-foreground">{p.sprintBody}</p>
           <div className="eyebrow mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             {p.sprintGetLabel}
@@ -247,7 +269,9 @@ function Engagement() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 rounded-2xl bg-secondary/70 p-4 text-sm text-muted-foreground">{p.nextSteps}</p>
+          <p className="mt-6 rounded-2xl bg-secondary/70 p-4 text-sm text-muted-foreground">
+            {p.nextSteps}
+          </p>
           <div className="mt-8">
             <PrimaryButton to="/contact">{p.ctaButton}</PrimaryButton>
           </div>

@@ -1,16 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Mail, Menu, Phone, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
 import sxMarkDark from "@/assets/sx-mark-dark.png";
 import sxMarkLight from "@/assets/sx-mark-light.png";
 import { CONTACT } from "@/lib/site-content";
+import { SERVICES } from "@/lib/services";
 import { localePath, stripLocale, useLang, useLocalePath, useT } from "@/lib/i18n";
 
 const NAV_KEYS = [
   { to: "/", key: "home" },
   { to: "/services", key: "services" },
-  { to: "/forward-deployed-ai", key: "fde" },
   { to: "/industries", key: "industries" },
   { to: "/ventures", key: "platforms" },
   { to: "/blog", key: "blog" },
@@ -43,17 +43,21 @@ export function BackgroundFX() {
 export function Logo({ className = "", onDark = false }: { className?: string; onDark?: boolean }) {
   const L = useLocalePath();
   return (
-    <Link to={L("/")} className={`flex items-center gap-2.5 ${className}`}>
+    <Link to={L("/")} className={`flex items-center gap-2 sm:gap-2.5 ${className}`}>
       {onDark ? (
         <img src={sxMarkLight} alt="SIXSHEET Tech" className="h-7 w-auto" />
       ) : (
         <>
-          <img src={sxMarkDark} alt="SIXSHEET Tech" className="h-7 w-auto dark:hidden" />
-          <img src={sxMarkLight} alt="SIXSHEET Tech" className="hidden h-7 w-auto dark:block" />
+          <img src={sxMarkDark} alt="SIXSHEET Tech" className="h-6 w-auto sm:h-7 dark:hidden" />
+          <img
+            src={sxMarkLight}
+            alt="SIXSHEET Tech"
+            className="hidden h-6 w-auto sm:h-7 dark:block"
+          />
         </>
       )}
       <span
-        className={`font-display text-base font-extrabold uppercase tracking-[0.14em] md:text-xl ${
+        className={`font-display whitespace-nowrap text-[0.72rem] font-extrabold uppercase tracking-[0.06em] sm:text-base sm:tracking-[0.14em] md:text-xl ${
           onDark ? "text-white" : "text-foreground"
         }`}
       >
@@ -93,6 +97,47 @@ function LangSwitch({ className = "" }: { className?: string }) {
   );
 }
 
+/** Services link with a dropdown of the three services (opens on hover or keyboard focus). */
+function ServicesMenu() {
+  const t = useT();
+  const L = useLocalePath();
+  return (
+    <div className="group relative">
+      <Link
+        to={L("/services")}
+        className="flex items-center gap-1 whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        activeProps={{ className: "!text-foreground" }}
+      >
+        {t.nav.services}
+        <ChevronDown className="h-3.5 w-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+      </Link>
+      <div className="invisible absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-4 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        <div className="rounded-2xl border border-border/80 bg-card p-2 shadow-elevated">
+          {SERVICES.map((svc, i) => {
+            const it = t.serviceCatalog.items[i];
+            const Icon = svc.icon;
+            return (
+              <Link
+                key={svc.key}
+                to={L(svc.path)}
+                className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-secondary"
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-secondary text-brand">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-foreground">{it.name}</span>
+                  <span className="block text-xs text-muted-foreground">{it.tagline}</span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Nav() {
   const [open, setOpen] = useState(false);
   const t = useT();
@@ -102,17 +147,21 @@ export function Nav() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Logo />
         <nav className="hidden items-center gap-6 xl:flex">
-          {NAV_KEYS.map((l) => (
-            <Link
-              key={l.to}
-              to={L(l.to)}
-              className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              activeOptions={{ exact: true }}
-              activeProps={{ className: "!text-foreground" }}
-            >
-              {t.nav[l.key]}
-            </Link>
-          ))}
+          {NAV_KEYS.map((l) =>
+            l.key === "services" ? (
+              <ServicesMenu key={l.to} />
+            ) : (
+              <Link
+                key={l.to}
+                to={L(l.to)}
+                className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                activeOptions={{ exact: true }}
+                activeProps={{ className: "!text-foreground" }}
+              >
+                {t.nav[l.key]}
+              </Link>
+            ),
+          )}
         </nav>
         <div className="flex items-center gap-2">
           <LangSwitch />
@@ -140,16 +189,29 @@ export function Nav() {
         <div className="border-t border-border/70 bg-background/95 backdrop-blur-xl xl:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
             {NAV_KEYS.map((l) => (
-              <Link
-                key={`m-${l.to}`}
-                to={L(l.to)}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                activeOptions={{ exact: true }}
-                activeProps={{ className: "!text-foreground bg-secondary" }}
-              >
-                {t.nav[l.key]}
-              </Link>
+              <Fragment key={`m-${l.to}`}>
+                <Link
+                  to={L(l.to)}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  activeOptions={{ exact: true }}
+                  activeProps={{ className: "!text-foreground bg-secondary" }}
+                >
+                  {t.nav[l.key]}
+                </Link>
+                {l.key === "services" &&
+                  SERVICES.map((svc, i) => (
+                    <Link
+                      key={svc.key}
+                      to={L(svc.path)}
+                      onClick={() => setOpen(false)}
+                      className="ml-4 border-l border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      activeProps={{ className: "!text-foreground" }}
+                    >
+                      {t.serviceCatalog.items[i].name}
+                    </Link>
+                  ))}
+              </Fragment>
             ))}
             <Button
               asChild
@@ -172,7 +234,7 @@ export function Footer() {
   const L = useLocalePath();
   return (
     <footer className="border-t border-border/70 bg-card/60">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">{t.footer.tagline}</p>
@@ -189,6 +251,20 @@ export function Footer() {
               <li key={`f-${l.to}`}>
                 <Link to={L(l.to)} className="transition-colors hover:text-foreground">
                   {t.nav[l.key]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <div className="eyebrow text-xs font-semibold uppercase tracking-[0.2em] text-foreground">
+            {t.nav.services}
+          </div>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+            {SERVICES.map((svc, i) => (
+              <li key={`fs-${svc.key}`}>
+                <Link to={L(svc.path)} className="transition-colors hover:text-foreground">
+                  {t.serviceCatalog.items[i].name}
                 </Link>
               </li>
             ))}

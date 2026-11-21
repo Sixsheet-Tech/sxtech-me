@@ -316,3 +316,8 @@ html[lang="th"] .eyebrow {
 html[lang="th"] .prose-blog {
   line-height: 1.9;
 }
+
+/* Keep in-page anchors (#compare, #work, …) clear of the sticky header. */
+[id] {
+  scroll-margin-top: 5.5rem;
+}

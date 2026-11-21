@@ -1,5 +1,12 @@
 import {
   ArrowUpRight,
+  HandCoins,
+  LayoutDashboard,
+  Lightbulb,
+  Network,
+  Rocket,
+  Sparkles,
+  TrendingUp,
   BarChart3,
   Calendar,
   Camera,
@@ -29,11 +36,15 @@ export function PlatformsPage() {
           {p.titleB}
           <span className="text-brand">{p.titleC}</span>
         </h1>
-        <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground md:text-lg">{p.sub}</p>
+        <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground md:text-lg">
+          {p.sub}
+        </p>
       </section>
       <PopCont />
       <Captures />
       <OtherVentures />
+      <BuildAndPartner />
+      <CoInvest />
       <CtaBand image={ctaCity} />
     </PageShell>
   );
@@ -137,7 +148,11 @@ function Captures() {
               <VisitButton href="https://captures.photo/booth" label={c.visit} />
             </div>
           </div>
-          <BrowserFrame url="captures.photo/booth" src={capturesProduct} alt="Captures Booth website" />
+          <BrowserFrame
+            url="captures.photo/booth"
+            src={capturesProduct}
+            alt="Captures Booth website"
+          />
         </div>
         <div className="grid grid-cols-2 gap-px border-t border-border/80 bg-border/80 md:grid-cols-3 xl:grid-cols-6">
           {c.flow.map((f, i) => {
@@ -145,7 +160,9 @@ function Captures() {
             return (
               <div key={f.title} className="bg-card p-5">
                 <Icon className="h-5 w-5 text-brand" />
-                <div className="font-display mt-2 text-sm font-extrabold uppercase text-foreground">{f.title}</div>
+                <div className="font-display mt-2 text-sm font-extrabold uppercase text-foreground">
+                  {f.title}
+                </div>
                 <p className="text-xs text-muted-foreground">{f.body}</p>
               </div>
             );
@@ -194,6 +211,91 @@ function OtherVentures() {
             <p className="mt-4 text-sm text-muted-foreground">{v.body}</p>
           </a>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+const BUILD_ICONS = [LayoutDashboard, Sparkles];
+
+function BuildAndPartner() {
+  const s = useT().partners;
+  return (
+    <Section
+      id="build"
+      eyebrow={s.buildEyebrow}
+      title={
+        <>
+          {s.buildA}
+          <span className="text-brand">{s.buildB}</span>
+        </>
+      }
+      subtitle={s.buildSub}
+    >
+      <div className="grid gap-5 md:grid-cols-2">
+        {s.build.map((b, i) => {
+          const Icon = BUILD_ICONS[i];
+          return (
+            <div
+              key={b.title}
+              className="flex flex-col rounded-3xl border border-border/80 bg-card p-7"
+            >
+              <div className="flex items-center justify-between">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary text-brand">
+                  <Icon className="h-6 w-6" />
+                </div>
+                <span className="eyebrow text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  {b.label}
+                </span>
+              </div>
+              <div className="font-display mt-6 text-xl font-extrabold text-foreground">
+                {b.title}
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">{b.body}</p>
+              <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                {b.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+const CO_ICONS = [HandCoins, Lightbulb, TrendingUp, Network];
+
+function CoInvest() {
+  const s = useT().partners;
+  return (
+    <Section id="co-invest">
+      <div className="rounded-[2rem] bg-gradient-ink p-8 text-white md:p-12">
+        <div className="max-w-2xl">
+          <div className="eyebrow flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--brand-lilac)]">
+            <Rocket className="h-4 w-4" /> {s.coEyebrow}
+          </div>
+          <h2 className="mt-4 text-3xl font-extrabold leading-[1.1] md:text-4xl">{s.coTitle}</h2>
+          <p className="mt-4 text-white/75">{s.coBody}</p>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {s.coPoints.map((p, i) => {
+            const Icon = CO_ICONS[i];
+            return (
+              <div key={p.title} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <Icon className="h-6 w-6 text-[color:var(--brand-lilac)]" />
+                <div className="mt-4 font-bold">{p.title}</div>
+                <p className="mt-2 text-sm text-white/70">{p.body}</p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </Section>
   );

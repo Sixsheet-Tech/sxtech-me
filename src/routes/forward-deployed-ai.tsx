@@ -1,8 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FdePage } from "@/components/pages/FdePage";
-import { pageHead } from "@/lib/i18n";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Forward Deployed AI moved under /services in Nov 2026.
 export const Route = createFileRoute("/forward-deployed-ai")({
-  head: () => pageHead("en", "fde"),
-  component: FdePage,
+  beforeLoad: () => {
+    throw redirect({ to: "/services/forward-deployed-ai", statusCode: 301 });
+  },
 });

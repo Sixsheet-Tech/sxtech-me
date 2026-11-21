@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as HumanTransformRouteImport } from './routes/human-transform'
 import { Route as ForwardDeployedAiRouteImport } from './routes/forward-deployed-ai'
@@ -20,15 +19,18 @@ import { Route as BusinessVenturesRouteImport } from './routes/business-ventures
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ThIndexRouteImport } from './routes/th/index'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as ThVenturesRouteImport } from './routes/th/ventures'
-import { Route as ThServicesRouteImport } from './routes/th/services'
 import { Route as ThIndustriesRouteImport } from './routes/th/industries'
 import { Route as ThForwardDeployedAiRouteImport } from './routes/th/forward-deployed-ai'
 import { Route as ThContactRouteImport } from './routes/th/contact'
 import { Route as ThAboutRouteImport } from './routes/th/about'
 import { Route as TeamMemberRouteImport } from './routes/team/$member'
+import { Route as ServicesForwardDeployedAiRouteImport } from './routes/services/forward-deployed-ai'
+import { Route as ServicesAiTransformationRouteImport } from './routes/services/ai-transformation'
+import { Route as ServicesAiContentStudioRouteImport } from './routes/services/ai-content-studio'
 import { Route as PitchSlugRouteImport } from './routes/pitch/$slug'
 import { Route as EnVenturesRouteImport } from './routes/en/ventures'
 import { Route as EnServicesRouteImport } from './routes/en/services'
@@ -36,8 +38,12 @@ import { Route as EnIndustriesRouteImport } from './routes/en/industries'
 import { Route as EnContactRouteImport } from './routes/en/contact'
 import { Route as EnAboutRouteImport } from './routes/en/about'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ThServicesIndexRouteImport } from './routes/th/services/index'
 import { Route as ThBlogIndexRouteImport } from './routes/th/blog/index'
 import { Route as ThTeamMemberRouteImport } from './routes/th/team/$member'
+import { Route as ThServicesForwardDeployedAiRouteImport } from './routes/th/services/forward-deployed-ai'
+import { Route as ThServicesAiTransformationRouteImport } from './routes/th/services/ai-transformation'
+import { Route as ThServicesAiContentStudioRouteImport } from './routes/th/services/ai-content-studio'
 import { Route as ThBlogSlugRouteImport } from './routes/th/blog/$slug'
 
 const VenturesRoute = VenturesRouteImport.update({
@@ -48,11 +54,6 @@ const VenturesRoute = VenturesRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoute = IndustriesRouteImport.update({
@@ -95,6 +96,11 @@ const ThIndexRoute = ThIndexRouteImport.update({
   path: '/th/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnIndexRoute = EnIndexRouteImport.update({
   id: '/en/',
   path: '/en/',
@@ -108,11 +114,6 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const ThVenturesRoute = ThVenturesRouteImport.update({
   id: '/th/ventures',
   path: '/th/ventures',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ThServicesRoute = ThServicesRouteImport.update({
-  id: '/th/services',
-  path: '/th/services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThIndustriesRoute = ThIndustriesRouteImport.update({
@@ -138,6 +139,23 @@ const ThAboutRoute = ThAboutRouteImport.update({
 const TeamMemberRoute = TeamMemberRouteImport.update({
   id: '/team/$member',
   path: '/team/$member',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesForwardDeployedAiRoute =
+  ServicesForwardDeployedAiRouteImport.update({
+    id: '/services/forward-deployed-ai',
+    path: '/services/forward-deployed-ai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesAiTransformationRoute =
+  ServicesAiTransformationRouteImport.update({
+    id: '/services/ai-transformation',
+    path: '/services/ai-transformation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesAiContentStudioRoute = ServicesAiContentStudioRouteImport.update({
+  id: '/services/ai-content-studio',
+  path: '/services/ai-content-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PitchSlugRoute = PitchSlugRouteImport.update({
@@ -175,6 +193,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ThServicesIndexRoute = ThServicesIndexRouteImport.update({
+  id: '/th/services/',
+  path: '/th/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ThBlogIndexRoute = ThBlogIndexRouteImport.update({
   id: '/th/blog/',
   path: '/th/blog/',
@@ -185,6 +208,24 @@ const ThTeamMemberRoute = ThTeamMemberRouteImport.update({
   path: '/th/team/$member',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ThServicesForwardDeployedAiRoute =
+  ThServicesForwardDeployedAiRouteImport.update({
+    id: '/th/services/forward-deployed-ai',
+    path: '/th/services/forward-deployed-ai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ThServicesAiTransformationRoute =
+  ThServicesAiTransformationRouteImport.update({
+    id: '/th/services/ai-transformation',
+    path: '/th/services/ai-transformation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ThServicesAiContentStudioRoute =
+  ThServicesAiContentStudioRouteImport.update({
+    id: '/th/services/ai-content-studio',
+    path: '/th/services/ai-content-studio',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ThBlogSlugRoute = ThBlogSlugRouteImport.update({
   id: '/th/blog/$slug',
   path: '/th/blog/$slug',
@@ -199,7 +240,6 @@ export interface FileRoutesByFullPath {
   '/forward-deployed-ai': typeof ForwardDeployedAiRoute
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -209,19 +249,26 @@ export interface FileRoutesByFullPath {
   '/en/services': typeof EnServicesRoute
   '/en/ventures': typeof EnVenturesRoute
   '/pitch/$slug': typeof PitchSlugRoute
+  '/services/ai-content-studio': typeof ServicesAiContentStudioRoute
+  '/services/ai-transformation': typeof ServicesAiTransformationRoute
+  '/services/forward-deployed-ai': typeof ServicesForwardDeployedAiRoute
   '/team/$member': typeof TeamMemberRoute
   '/th/about': typeof ThAboutRoute
   '/th/contact': typeof ThContactRoute
   '/th/forward-deployed-ai': typeof ThForwardDeployedAiRoute
   '/th/industries': typeof ThIndustriesRoute
-  '/th/services': typeof ThServicesRoute
   '/th/ventures': typeof ThVenturesRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/th/': typeof ThIndexRoute
   '/th/blog/$slug': typeof ThBlogSlugRoute
+  '/th/services/ai-content-studio': typeof ThServicesAiContentStudioRoute
+  '/th/services/ai-transformation': typeof ThServicesAiTransformationRoute
+  '/th/services/forward-deployed-ai': typeof ThServicesForwardDeployedAiRoute
   '/th/team/$member': typeof ThTeamMemberRoute
   '/th/blog/': typeof ThBlogIndexRoute
+  '/th/services/': typeof ThServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -231,7 +278,6 @@ export interface FileRoutesByTo {
   '/forward-deployed-ai': typeof ForwardDeployedAiRoute
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -241,19 +287,26 @@ export interface FileRoutesByTo {
   '/en/services': typeof EnServicesRoute
   '/en/ventures': typeof EnVenturesRoute
   '/pitch/$slug': typeof PitchSlugRoute
+  '/services/ai-content-studio': typeof ServicesAiContentStudioRoute
+  '/services/ai-transformation': typeof ServicesAiTransformationRoute
+  '/services/forward-deployed-ai': typeof ServicesForwardDeployedAiRoute
   '/team/$member': typeof TeamMemberRoute
   '/th/about': typeof ThAboutRoute
   '/th/contact': typeof ThContactRoute
   '/th/forward-deployed-ai': typeof ThForwardDeployedAiRoute
   '/th/industries': typeof ThIndustriesRoute
-  '/th/services': typeof ThServicesRoute
   '/th/ventures': typeof ThVenturesRoute
   '/blog': typeof BlogIndexRoute
   '/en': typeof EnIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/th': typeof ThIndexRoute
   '/th/blog/$slug': typeof ThBlogSlugRoute
+  '/th/services/ai-content-studio': typeof ThServicesAiContentStudioRoute
+  '/th/services/ai-transformation': typeof ThServicesAiTransformationRoute
+  '/th/services/forward-deployed-ai': typeof ThServicesForwardDeployedAiRoute
   '/th/team/$member': typeof ThTeamMemberRoute
   '/th/blog': typeof ThBlogIndexRoute
+  '/th/services': typeof ThServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -264,7 +317,6 @@ export interface FileRoutesById {
   '/forward-deployed-ai': typeof ForwardDeployedAiRoute
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -274,19 +326,26 @@ export interface FileRoutesById {
   '/en/services': typeof EnServicesRoute
   '/en/ventures': typeof EnVenturesRoute
   '/pitch/$slug': typeof PitchSlugRoute
+  '/services/ai-content-studio': typeof ServicesAiContentStudioRoute
+  '/services/ai-transformation': typeof ServicesAiTransformationRoute
+  '/services/forward-deployed-ai': typeof ServicesForwardDeployedAiRoute
   '/team/$member': typeof TeamMemberRoute
   '/th/about': typeof ThAboutRoute
   '/th/contact': typeof ThContactRoute
   '/th/forward-deployed-ai': typeof ThForwardDeployedAiRoute
   '/th/industries': typeof ThIndustriesRoute
-  '/th/services': typeof ThServicesRoute
   '/th/ventures': typeof ThVenturesRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/th/': typeof ThIndexRoute
   '/th/blog/$slug': typeof ThBlogSlugRoute
+  '/th/services/ai-content-studio': typeof ThServicesAiContentStudioRoute
+  '/th/services/ai-transformation': typeof ThServicesAiTransformationRoute
+  '/th/services/forward-deployed-ai': typeof ThServicesForwardDeployedAiRoute
   '/th/team/$member': typeof ThTeamMemberRoute
   '/th/blog/': typeof ThBlogIndexRoute
+  '/th/services/': typeof ThServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -298,7 +357,6 @@ export interface FileRouteTypes {
     | '/forward-deployed-ai'
     | '/human-transform'
     | '/industries'
-    | '/services'
     | '/sitemap.xml'
     | '/ventures'
     | '/blog/$slug'
@@ -308,19 +366,26 @@ export interface FileRouteTypes {
     | '/en/services'
     | '/en/ventures'
     | '/pitch/$slug'
+    | '/services/ai-content-studio'
+    | '/services/ai-transformation'
+    | '/services/forward-deployed-ai'
     | '/team/$member'
     | '/th/about'
     | '/th/contact'
     | '/th/forward-deployed-ai'
     | '/th/industries'
-    | '/th/services'
     | '/th/ventures'
     | '/blog/'
     | '/en/'
+    | '/services/'
     | '/th/'
     | '/th/blog/$slug'
+    | '/th/services/ai-content-studio'
+    | '/th/services/ai-transformation'
+    | '/th/services/forward-deployed-ai'
     | '/th/team/$member'
     | '/th/blog/'
+    | '/th/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -330,7 +395,6 @@ export interface FileRouteTypes {
     | '/forward-deployed-ai'
     | '/human-transform'
     | '/industries'
-    | '/services'
     | '/sitemap.xml'
     | '/ventures'
     | '/blog/$slug'
@@ -340,19 +404,26 @@ export interface FileRouteTypes {
     | '/en/services'
     | '/en/ventures'
     | '/pitch/$slug'
+    | '/services/ai-content-studio'
+    | '/services/ai-transformation'
+    | '/services/forward-deployed-ai'
     | '/team/$member'
     | '/th/about'
     | '/th/contact'
     | '/th/forward-deployed-ai'
     | '/th/industries'
-    | '/th/services'
     | '/th/ventures'
     | '/blog'
     | '/en'
+    | '/services'
     | '/th'
     | '/th/blog/$slug'
+    | '/th/services/ai-content-studio'
+    | '/th/services/ai-transformation'
+    | '/th/services/forward-deployed-ai'
     | '/th/team/$member'
     | '/th/blog'
+    | '/th/services'
   id:
     | '__root__'
     | '/'
@@ -362,7 +433,6 @@ export interface FileRouteTypes {
     | '/forward-deployed-ai'
     | '/human-transform'
     | '/industries'
-    | '/services'
     | '/sitemap.xml'
     | '/ventures'
     | '/blog/$slug'
@@ -372,19 +442,26 @@ export interface FileRouteTypes {
     | '/en/services'
     | '/en/ventures'
     | '/pitch/$slug'
+    | '/services/ai-content-studio'
+    | '/services/ai-transformation'
+    | '/services/forward-deployed-ai'
     | '/team/$member'
     | '/th/about'
     | '/th/contact'
     | '/th/forward-deployed-ai'
     | '/th/industries'
-    | '/th/services'
     | '/th/ventures'
     | '/blog/'
     | '/en/'
+    | '/services/'
     | '/th/'
     | '/th/blog/$slug'
+    | '/th/services/ai-content-studio'
+    | '/th/services/ai-transformation'
+    | '/th/services/forward-deployed-ai'
     | '/th/team/$member'
     | '/th/blog/'
+    | '/th/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -395,7 +472,6 @@ export interface RootRouteChildren {
   ForwardDeployedAiRoute: typeof ForwardDeployedAiRoute
   HumanTransformRoute: typeof HumanTransformRoute
   IndustriesRoute: typeof IndustriesRoute
-  ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VenturesRoute: typeof VenturesRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -405,19 +481,26 @@ export interface RootRouteChildren {
   EnServicesRoute: typeof EnServicesRoute
   EnVenturesRoute: typeof EnVenturesRoute
   PitchSlugRoute: typeof PitchSlugRoute
+  ServicesAiContentStudioRoute: typeof ServicesAiContentStudioRoute
+  ServicesAiTransformationRoute: typeof ServicesAiTransformationRoute
+  ServicesForwardDeployedAiRoute: typeof ServicesForwardDeployedAiRoute
   TeamMemberRoute: typeof TeamMemberRoute
   ThAboutRoute: typeof ThAboutRoute
   ThContactRoute: typeof ThContactRoute
   ThForwardDeployedAiRoute: typeof ThForwardDeployedAiRoute
   ThIndustriesRoute: typeof ThIndustriesRoute
-  ThServicesRoute: typeof ThServicesRoute
   ThVenturesRoute: typeof ThVenturesRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EnIndexRoute: typeof EnIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   ThIndexRoute: typeof ThIndexRoute
   ThBlogSlugRoute: typeof ThBlogSlugRoute
+  ThServicesAiContentStudioRoute: typeof ThServicesAiContentStudioRoute
+  ThServicesAiTransformationRoute: typeof ThServicesAiTransformationRoute
+  ThServicesForwardDeployedAiRoute: typeof ThServicesForwardDeployedAiRoute
   ThTeamMemberRoute: typeof ThTeamMemberRoute
   ThBlogIndexRoute: typeof ThBlogIndexRoute
+  ThServicesIndexRoute: typeof ThServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -434,13 +517,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries': {
@@ -499,6 +575,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/': {
       id: '/en/'
       path: '/en'
@@ -518,13 +601,6 @@ declare module '@tanstack/react-router' {
       path: '/th/ventures'
       fullPath: '/th/ventures'
       preLoaderRoute: typeof ThVenturesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/th/services': {
-      id: '/th/services'
-      path: '/th/services'
-      fullPath: '/th/services'
-      preLoaderRoute: typeof ThServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/th/industries': {
@@ -560,6 +636,27 @@ declare module '@tanstack/react-router' {
       path: '/team/$member'
       fullPath: '/team/$member'
       preLoaderRoute: typeof TeamMemberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/forward-deployed-ai': {
+      id: '/services/forward-deployed-ai'
+      path: '/services/forward-deployed-ai'
+      fullPath: '/services/forward-deployed-ai'
+      preLoaderRoute: typeof ServicesForwardDeployedAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ai-transformation': {
+      id: '/services/ai-transformation'
+      path: '/services/ai-transformation'
+      fullPath: '/services/ai-transformation'
+      preLoaderRoute: typeof ServicesAiTransformationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ai-content-studio': {
+      id: '/services/ai-content-studio'
+      path: '/services/ai-content-studio'
+      fullPath: '/services/ai-content-studio'
+      preLoaderRoute: typeof ServicesAiContentStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pitch/$slug': {
@@ -611,6 +708,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/th/services/': {
+      id: '/th/services/'
+      path: '/th/services'
+      fullPath: '/th/services/'
+      preLoaderRoute: typeof ThServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/th/blog/': {
       id: '/th/blog/'
       path: '/th/blog'
@@ -623,6 +727,27 @@ declare module '@tanstack/react-router' {
       path: '/th/team/$member'
       fullPath: '/th/team/$member'
       preLoaderRoute: typeof ThTeamMemberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/th/services/forward-deployed-ai': {
+      id: '/th/services/forward-deployed-ai'
+      path: '/th/services/forward-deployed-ai'
+      fullPath: '/th/services/forward-deployed-ai'
+      preLoaderRoute: typeof ThServicesForwardDeployedAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/th/services/ai-transformation': {
+      id: '/th/services/ai-transformation'
+      path: '/th/services/ai-transformation'
+      fullPath: '/th/services/ai-transformation'
+      preLoaderRoute: typeof ThServicesAiTransformationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/th/services/ai-content-studio': {
+      id: '/th/services/ai-content-studio'
+      path: '/th/services/ai-content-studio'
+      fullPath: '/th/services/ai-content-studio'
+      preLoaderRoute: typeof ThServicesAiContentStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/th/blog/$slug': {
@@ -643,7 +768,6 @@ const rootRouteChildren: RootRouteChildren = {
   ForwardDeployedAiRoute: ForwardDeployedAiRoute,
   HumanTransformRoute: HumanTransformRoute,
   IndustriesRoute: IndustriesRoute,
-  ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VenturesRoute: VenturesRoute,
   BlogSlugRoute: BlogSlugRoute,
@@ -653,19 +777,26 @@ const rootRouteChildren: RootRouteChildren = {
   EnServicesRoute: EnServicesRoute,
   EnVenturesRoute: EnVenturesRoute,
   PitchSlugRoute: PitchSlugRoute,
+  ServicesAiContentStudioRoute: ServicesAiContentStudioRoute,
+  ServicesAiTransformationRoute: ServicesAiTransformationRoute,
+  ServicesForwardDeployedAiRoute: ServicesForwardDeployedAiRoute,
   TeamMemberRoute: TeamMemberRoute,
   ThAboutRoute: ThAboutRoute,
   ThContactRoute: ThContactRoute,
   ThForwardDeployedAiRoute: ThForwardDeployedAiRoute,
   ThIndustriesRoute: ThIndustriesRoute,
-  ThServicesRoute: ThServicesRoute,
   ThVenturesRoute: ThVenturesRoute,
   BlogIndexRoute: BlogIndexRoute,
   EnIndexRoute: EnIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   ThIndexRoute: ThIndexRoute,
   ThBlogSlugRoute: ThBlogSlugRoute,
+  ThServicesAiContentStudioRoute: ThServicesAiContentStudioRoute,
+  ThServicesAiTransformationRoute: ThServicesAiTransformationRoute,
+  ThServicesForwardDeployedAiRoute: ThServicesForwardDeployedAiRoute,
   ThTeamMemberRoute: ThTeamMemberRoute,
   ThBlogIndexRoute: ThBlogIndexRoute,
+  ThServicesIndexRoute: ThServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

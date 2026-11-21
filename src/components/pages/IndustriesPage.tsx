@@ -75,9 +75,7 @@ export function IndustriesPage() {
                   <span className="eyebrow pt-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                     {p.fromLabel}
                   </span>
-                  <span className="text-sm text-muted-foreground">
-                    {ind.from}
-                  </span>
+                  <span className="text-sm text-muted-foreground">{ind.from}</span>
                   <span className="eyebrow pt-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
                     {p.toLabel}
                   </span>
@@ -108,19 +106,24 @@ export function IndustriesPage() {
                   {ind.areas.map((a, ai) => {
                     const Icon = AREA_ICONS[idx][ai];
                     return (
-                      <li key={a} className="grid gap-1 py-3 sm:grid-cols-[minmax(0,13rem)_1fr] sm:items-center sm:gap-4">
+                      <li
+                        key={a}
+                        className="grid gap-1 py-3 sm:grid-cols-[minmax(0,13rem)_1fr] sm:items-center sm:gap-4"
+                      >
                         <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
                           <Icon className="h-4 w-4 shrink-0 text-brand" />
                           {a}
                         </span>
-                        <span className="text-sm text-muted-foreground">{ind.areaOutcomes[ai]}</span>
+                        <span className="text-sm text-muted-foreground">
+                          {ind.areaOutcomes[ai]}
+                        </span>
                       </li>
                     );
                   })}
                 </ul>
 
                 <Link
-                  to={L("/forward-deployed-ai")}
+                  to={L("/services/forward-deployed-ai")}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:opacity-80"
                 >
                   {ind.cta} <ArrowRight className="h-4 w-4" />

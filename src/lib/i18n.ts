@@ -42,7 +42,9 @@ export function useLocalePath() {
 export const PAGE_PATHS = {
   home: "/",
   services: "/services",
-  fde: "/forward-deployed-ai",
+  aiTransformation: "/services/ai-transformation",
+  fde: "/services/forward-deployed-ai",
+  contentStudio: "/services/ai-content-studio",
   industries: "/industries",
   platforms: "/ventures",
   about: "/about",
