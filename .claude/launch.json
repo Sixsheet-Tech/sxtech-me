@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sxtech-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "node@22", "node_modules/vite/bin/vite.js", "dev", "--port", "3100"],
+      "port": 3100
+    }
+  ]
+}
