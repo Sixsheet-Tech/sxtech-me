@@ -210,7 +210,7 @@ export const en = {
       name: "Production houses",
       need: "Show clients the idea before the shoot, and finish faster after it.",
       helps: ["Storyboards", "AI images and video", "Hands-on team training"],
-      cta: "AI Creative Production Lab",
+      cta: "AI Content Studio",
     },
     {
       name: "SMEs starting with AI",
@@ -427,6 +427,24 @@ export const en = {
     titleB: "ready to use AI.",
     sub: "We work best with teams that make things every day and want to make more of them, better and faster.",
     note: "Doing something else? Tell us what you want to build.",
+  },
+
+  studioBand: {
+    eyebrow: "AI Content Studio",
+    titleA: "Hand us the brief. ",
+    titleB: "Our studio makes it.",
+    body: "We take on images, video and full campaigns from start to finish. Our creatives direct every piece.",
+    points: [
+      {
+        title: "Our own studio tools",
+        body: "Produced on PopCont, the AI content platform we built and run ourselves.",
+      },
+      {
+        title: "A wide partner network",
+        body: "We bring in partners from many companies, including BytePlus, to fit each job.",
+      },
+    ],
+    cta: "See AI Content Studio",
   },
 
   platformsPage: {
@@ -818,7 +836,7 @@ export const en = {
     platformEyebrow: "The platform behind the studio",
     platformTitle: "PopCont — our own AI content platform.",
     platformBody:
-      "We built and run PopCont, an AI marketing and content platform used by Thai businesses. The studio runs on the same technology, with our creative team on top.",
+      "We built and run PopCont, an AI marketing and content platform used by Thai businesses. The studio runs on the same technology, with our creative team on top and a wide partner network behind it.",
     platformCta: "Visit PopCont",
     engageEyebrow: "Working together",
     engageTitle: "Start with a conversation.",

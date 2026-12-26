@@ -1,14 +1,35 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { CtaBand, Eyebrow, PageShell } from "@/components/site/Shell";
+import { ArrowRight, Handshake, Wand2 } from "lucide-react";
+import { Clip } from "@/components/pages/ContentStudioPage";
+import { CtaBand, Eyebrow, PageShell, Section } from "@/components/site/Shell";
 import { PAGE_PATHS, useLocalePath, useT } from "@/lib/i18n";
+import handsOn from "@/assets/workshop/why-beyond.jpg";
 import ctaLight from "@/assets/profile/pillar-ai.jpg";
 
 /* Best-fit service per client type, in the same order as `audiences`. */
 const AUDIENCE_PATHS = [
   PAGE_PATHS.contentStudio,
+  PAGE_PATHS.contentStudio,
   PAGE_PATHS.aiTransformation,
-  PAGE_PATHS.aiTransformation,
+];
+
+/* Our own work per client type: a PopCont product ad, a PopCont film clip, a real workshop. */
+const AUDIENCE_MEDIA = [
+  <img
+    key="agency"
+    src="/content-studio/img-pets.webp"
+    alt=""
+    loading="lazy"
+    className="h-full w-full object-cover object-top"
+  />,
+  <Clip key="production" name="hospitality" />,
+  <img
+    key="sme"
+    src={handsOn}
+    alt=""
+    loading="lazy"
+    className="h-full w-full object-cover object-[60%_30%]"
+  />,
 ];
 
 /** /industries — who we help, kept to one short list. */
@@ -18,7 +39,7 @@ export function IndustriesPage() {
   const L = useLocalePath();
   return (
     <PageShell>
-      <section className="mx-auto max-w-7xl px-6 pt-14 pb-16 md:pt-20 md:pb-20">
+      <section className="mx-auto max-w-7xl px-6 pt-14 pb-16 md:pt-20 md:pb-10">
         <Eyebrow>{p.eyebrow}</Eyebrow>
         <h1 className="max-w-4xl text-balance text-4xl font-extrabold uppercase leading-[1.02] text-foreground md:text-6xl">
           {p.titleA}
@@ -37,6 +58,7 @@ export function IndustriesPage() {
           {p.note} <ArrowRight className="h-4 w-4 shrink-0" />
         </Link>
       </section>
+      <StudioBand />
       <CtaBand image={ctaLight} />
     </PageShell>
   );
@@ -52,13 +74,16 @@ export function AudienceList() {
         <li key={a.name}>
           <Link
             to={L(AUDIENCE_PATHS[i])}
-            className="group grid gap-4 p-6 transition-colors hover:bg-secondary/60 md:p-8 lg:grid-cols-[1fr_1.5fr_auto] lg:items-center lg:gap-10"
+            className="group grid gap-4 p-4 transition-colors hover:bg-secondary/60 md:grid-cols-[15rem_1fr] md:items-center md:gap-8 lg:grid-cols-[17rem_1fr_auto]"
           >
-            <span className="font-display text-2xl font-extrabold leading-tight text-foreground">
-              {a.name}
+            <span className="block aspect-[16/10] overflow-hidden rounded-3xl bg-secondary">
+              {AUDIENCE_MEDIA[i]}
             </span>
-            <span>
-              <span className="block text-pretty text-foreground">{a.need}</span>
+            <span className="px-2 md:px-0">
+              <span className="font-display block text-2xl font-extrabold leading-tight text-foreground">
+                {a.name}
+              </span>
+              <span className="mt-2 block text-pretty text-foreground">{a.need}</span>
               <span className="mt-3 flex flex-wrap gap-2">
                 {a.helps.map((h) => (
                   <span
@@ -70,7 +95,7 @@ export function AudienceList() {
                 ))}
               </span>
             </span>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand lg:w-56 lg:justify-end">
+            <span className="inline-flex items-center gap-2 px-2 pb-2 text-sm font-semibold text-brand md:col-start-2 md:px-0 lg:col-start-3 lg:pr-6 lg:pb-0">
               {a.cta}
               <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
             </span>
@@ -78,5 +103,55 @@ export function AudienceList() {
         </li>
       ))}
     </ul>
+  );
+}
+
+const STUDIO_ICONS = [Wand2, Handshake];
+const STUDIO_CLIPS = ["food", "beverage", "unboxing"];
+
+/** AI Content Studio highlight: done for you, on our own tools, with a partner network. */
+function StudioBand() {
+  const s = useT().studioBand;
+  const L = useLocalePath();
+  return (
+    <Section className="md:pt-10">
+      <div className="grid items-center gap-10 rounded-[2rem] bg-gradient-ink p-8 text-white md:p-12 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <div className="eyebrow text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--brand-lilac)]">
+            {s.eyebrow}
+          </div>
+          <h2 className="mt-4 text-balance text-3xl font-extrabold leading-[1.1] md:text-5xl">
+            {s.titleA}
+            <span className="text-[color:var(--brand-lilac)]">{s.titleB}</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-pretty text-white/80">{s.body}</p>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+            {s.points.map((p, i) => {
+              const Icon = STUDIO_ICONS[i];
+              return (
+                <li key={p.title}>
+                  <Icon className="h-6 w-6 text-[color:var(--brand-lilac)]" />
+                  <div className="mt-3 font-semibold">{p.title}</div>
+                  <p className="mt-1 text-sm text-white/75">{p.body}</p>
+                </li>
+              );
+            })}
+          </ul>
+          <Link
+            to={L(PAGE_PATHS.contentStudio)}
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--brand-ink)] hover:bg-white/90"
+          >
+            {s.cta} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-3 gap-3">
+          {STUDIO_CLIPS.map((c) => (
+            <div key={c} className="aspect-[9/16] overflow-hidden rounded-2xl">
+              <Clip name={c} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
   );
 }

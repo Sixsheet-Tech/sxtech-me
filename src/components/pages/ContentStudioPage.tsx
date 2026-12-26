@@ -40,7 +40,7 @@ const GALLERY: { type: "img" | "vid"; name: string }[] = [
 ];
 const POP_FEED = "https://popcont.ai/feed";
 
-function Clip({ name, className = "" }: { name: string; className?: string }) {
+export function Clip({ name, className = "" }: { name: string; className?: string }) {
   return (
     <video
       src={`${MEDIA}/vid-${name}.mp4`}
