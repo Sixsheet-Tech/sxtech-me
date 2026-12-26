@@ -20,7 +20,7 @@ import { CtaBand, PageHero, PageShell, PrimaryButton, Section } from "@/componen
 import { INDUSTRY_IMAGES, num } from "@/lib/site-content";
 import { useLocalePath, useT } from "@/lib/i18n";
 import heroCity from "@/assets/profile/hero-city.jpg";
-import ctaCity from "@/assets/profile/cta-city.jpg";
+import ctaLight from "@/assets/profile/pillar-ai.jpg";
 
 /* Icons per focus area, in the same order as `industries[i].areas`. */
 const AREA_ICONS = [
@@ -140,7 +140,7 @@ export function IndustriesPage() {
           </div>
         </div>
       </Section>
-      <CtaBand image={ctaCity} />
+      <CtaBand image={ctaLight} />
     </PageShell>
   );
 }

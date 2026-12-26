@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as HumanTransformRouteImport } from './routes/human-transform'
 import { Route as ForwardDeployedAiRouteImport } from './routes/forward-deployed-ai'
@@ -54,6 +55,11 @@ const VenturesRoute = VenturesRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoute = IndustriesRouteImport.update({
@@ -240,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/forward-deployed-ai': typeof ForwardDeployedAiRoute
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -278,6 +285,7 @@ export interface FileRoutesByTo {
   '/forward-deployed-ai': typeof ForwardDeployedAiRoute
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -317,6 +325,7 @@ export interface FileRoutesById {
   '/forward-deployed-ai': typeof ForwardDeployedAiRoute
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -357,6 +366,7 @@ export interface FileRouteTypes {
     | '/forward-deployed-ai'
     | '/human-transform'
     | '/industries'
+    | '/llms.txt'
     | '/sitemap.xml'
     | '/ventures'
     | '/blog/$slug'
@@ -395,6 +405,7 @@ export interface FileRouteTypes {
     | '/forward-deployed-ai'
     | '/human-transform'
     | '/industries'
+    | '/llms.txt'
     | '/sitemap.xml'
     | '/ventures'
     | '/blog/$slug'
@@ -433,6 +444,7 @@ export interface FileRouteTypes {
     | '/forward-deployed-ai'
     | '/human-transform'
     | '/industries'
+    | '/llms.txt'
     | '/sitemap.xml'
     | '/ventures'
     | '/blog/$slug'
@@ -472,6 +484,7 @@ export interface RootRouteChildren {
   ForwardDeployedAiRoute: typeof ForwardDeployedAiRoute
   HumanTransformRoute: typeof HumanTransformRoute
   IndustriesRoute: typeof IndustriesRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VenturesRoute: typeof VenturesRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -517,6 +530,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries': {
@@ -768,6 +788,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForwardDeployedAiRoute: ForwardDeployedAiRoute,
   HumanTransformRoute: HumanTransformRoute,
   IndustriesRoute: IndustriesRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VenturesRoute: VenturesRoute,
   BlogSlugRoute: BlogSlugRoute,

@@ -61,7 +61,8 @@ export function Logo({ className = "", onDark = false }: { className?: string; o
           onDark ? "text-white" : "text-foreground"
         }`}
       >
-        AI <span className="bg-gradient-primary bg-clip-text text-transparent">Transformation</span>
+        Creative{" "}
+        <span className="bg-gradient-primary bg-clip-text text-transparent">Tech &amp; AI</span>
       </span>
     </Link>
   );
@@ -330,6 +331,7 @@ export function Section({
   children,
   center = false,
   className = "",
+  as: Heading = "h2",
 }: {
   id?: string;
   eyebrow?: string;
@@ -338,6 +340,8 @@ export function Section({
   children: React.ReactNode;
   center?: boolean;
   className?: string;
+  /** Use "h1" when the section opens the page. */
+  as?: "h1" | "h2";
 }) {
   return (
     <section id={id} className={`relative mx-auto max-w-7xl px-6 py-14 md:py-20 ${className}`}>
@@ -345,9 +349,9 @@ export function Section({
         <div className={`mb-10 max-w-3xl md:mb-12 ${center ? "mx-auto text-center" : ""}`}>
           {eyebrow && <Eyebrow center={center}>{eyebrow}</Eyebrow>}
           {title && (
-            <h2 className="text-balance text-3xl font-extrabold leading-[1.1] text-foreground md:text-5xl">
+            <Heading className="text-balance text-3xl font-extrabold leading-[1.1] text-foreground md:text-5xl">
               {title}
-            </h2>
+            </Heading>
           )}
           {subtitle && (
             <p

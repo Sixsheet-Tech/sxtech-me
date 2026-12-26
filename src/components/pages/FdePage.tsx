@@ -25,7 +25,7 @@ import { OtherServices, ServiceFaq } from "@/components/site/ServiceBlocks";
 import { num } from "@/lib/site-content";
 import { useT } from "@/lib/i18n";
 import heroImage from "@/assets/workshop/step-build.jpg";
-import ctaCity from "@/assets/profile/cta-city.jpg";
+import ctaLight from "@/assets/profile/pillar-ai.jpg";
 
 /* Products and builds the team has shipped and run — proof for "what we build". */
 const PROOF = ["PopCont", "Captures Booth", "Captures Customize", "AfterImage", "OneFreeOne"];
@@ -60,7 +60,7 @@ export function FdePage() {
       <Engagement />
       <ServiceFaq service="build" />
       <OtherServices current="build" />
-      <CtaBand image={ctaCity} titleA={p.ctaTitleA} titleB={p.ctaTitleB} button={p.ctaButton} />
+      <CtaBand image={ctaLight} titleA={p.ctaTitleA} titleB={p.ctaTitleB} button={p.ctaButton} />
     </PageShell>
   );
 }

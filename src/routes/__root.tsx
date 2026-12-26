@@ -2,7 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 
 import appCss from "../styles.css?url";
 import { useLang } from "@/lib/i18n";
-import { ldScript, organizationSchema } from "@/lib/seo";
+import { ldScript, organizationSchema, websiteSchema } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -31,33 +31,35 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SIXSHEET Tech — We Build & Transform Businesses, Powered by AI" },
+      { title: "SIXSHEET Tech — Creative Tech & AI Company" },
       {
         name: "description",
         content:
-          "SIXSHEET Tech is a transformation company. We partner with businesses to transform people, processes and technology through practical AI, real-world expertise and solutions we build together.",
+          "A creative tech and AI company in Bangkok. Creatives, engineers and AI specialists in one team, turning ideas into content, products and systems people use.",
       },
       { name: "author", content: "SIXSHEET Tech" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "SIXSHEET Tech" },
       {
         property: "og:title",
-        content: "SIXSHEET Tech — We Build & Transform Businesses, Powered by AI",
+        content: "SIXSHEET Tech — Creative Tech & AI Company",
       },
       {
         property: "og:description",
         content:
-          "A transformation company: Business × People × Technology × AI — practical AI transformation, capability building and the platforms we build and operate.",
+          "A creative tech and AI company in Bangkok. Creatives, engineers and AI specialists in one team, turning ideas into content, products and systems people use.",
       },
       { property: "og:image", content: "https://sxtech.me/og-image.jpg" },
+      { property: "og:image:alt", content: "SIXSHEET Tech — Creative Tech & AI" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "SIXSHEET Tech — We Build & Transform Businesses, Powered by AI",
+        content: "SIXSHEET Tech — Creative Tech & AI Company",
       },
       {
         name: "twitter:description",
         content:
-          "A transformation company: Business × People × Technology × AI — practical AI transformation, capability building and the platforms we build and operate.",
+          "A creative tech and AI company in Bangkok. Creatives, engineers and AI specialists in one team, turning ideas into content, products and systems people use.",
       },
       { name: "twitter:image", content: "https://sxtech.me/og-image.jpg" },
     ],
@@ -94,7 +96,7 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
       },
     ],
-    scripts: [ldScript(organizationSchema())],
+    scripts: [ldScript(organizationSchema()), ldScript(websiteSchema())],
   }),
   shellComponent: RootShell,
   component: RootComponent,

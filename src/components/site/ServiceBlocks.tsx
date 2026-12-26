@@ -55,7 +55,7 @@ export function ServiceCards({ exclude }: { exclude?: ServiceKey }) {
             <p className={`mt-3 text-sm ${featured ? "text-white/75" : "text-muted-foreground"}`}>
               {copy.short}
             </p>
-            {key === "grow" && (
+            {key === "create" && (
               <span
                 className={`mt-4 inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold ${
                   featured ? "bg-white/10 text-white" : "bg-secondary text-brand"
@@ -127,13 +127,25 @@ export function ServiceChooser() {
   );
 }
 
-/** FAQ list for one service; open/close uses native <details>, so it works without JS. */
+/** FAQ list; the same items feed the FAQPage JSON-LD in lib/seo.ts. Open/close uses native <details>, so it works without JS. */
 export function ServiceFaq({ service }: { service: ServiceKey }) {
   const f = useT().serviceFaq;
+  return <FaqSection eyebrow={f.eyebrow} title={f.title} items={f[service]} />;
+}
+
+export function FaqSection({
+  eyebrow,
+  title,
+  items,
+}: {
+  eyebrow: string;
+  title: string;
+  items: { q: string; a: string }[];
+}) {
   return (
-    <Section eyebrow={f.eyebrow} title={f.title}>
+    <Section eyebrow={eyebrow} title={title}>
       <div className="max-w-3xl divide-y divide-border/70 rounded-3xl border border-border/80 bg-card">
-        {f[service].map((item) => (
+        {items.map((item) => (
           <details key={item.q} className="group p-6 [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-semibold text-foreground">
               {item.q}

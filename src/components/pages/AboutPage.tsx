@@ -1,15 +1,17 @@
 import { Box, Hammer, Linkedin, Mail, Phone, Target } from "lucide-react";
 import { CtaBand, Eyebrow, PageShell, Rule, Section } from "@/components/site/Shell";
 import { PillarCards, WhyCards } from "@/components/pages/HomePage";
+import { FaqSection } from "@/components/site/ServiceBlocks";
 import { TEAM } from "@/lib/site-content";
 import { useT } from "@/lib/i18n";
-import visionMountain from "@/assets/profile/vision-mountain.jpg";
-import ctaCity from "@/assets/profile/cta-city.jpg";
+import visionWorkshop from "@/assets/workshop/services-hero.jpg";
+import ctaLight from "@/assets/profile/pillar-ai.jpg";
 
 const PRINCIPLE_ICONS = [Box, Hammer, Target];
 
 export function AboutPage() {
-  const a = useT().about;
+  const t = useT();
+  const a = t.about;
   return (
     <PageShell>
       <VisionMission />
@@ -28,7 +30,8 @@ export function AboutPage() {
       <Section eyebrow={a.whyEyebrow} title={a.whyTitle}>
         <WhyCards />
       </Section>
-      <CtaBand image={ctaCity} />
+      <FaqSection {...t.companyFaq} />
+      <CtaBand image={ctaLight} />
     </PageShell>
   );
 }
@@ -64,7 +67,7 @@ function VisionMission() {
         </div>
       </div>
       <img
-        src={visionMountain}
+        src={visionWorkshop}
         alt=""
         className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-elevated"
       />
@@ -90,7 +93,10 @@ function Team() {
         {TEAM.map((m, i) => {
           const copy = t.team[i];
           return (
-            <div key={m.name} className="flex flex-col overflow-hidden rounded-3xl border border-border/80 bg-card">
+            <div
+              key={m.name}
+              className="flex flex-col overflow-hidden rounded-3xl border border-border/80 bg-card"
+            >
               <img
                 src={m.photo}
                 alt={m.name}
@@ -103,7 +109,9 @@ function Team() {
                 </div>
                 <div className="text-sm text-muted-foreground">{copy.role}</div>
                 <Rule />
-                <div className="font-display text-lg font-extrabold uppercase text-brand">{a.years(m.years)}</div>
+                <div className="font-display text-lg font-extrabold uppercase text-brand">
+                  {a.years(m.years)}
+                </div>
                 <div className="text-sm font-semibold text-foreground">{copy.focus}</div>
                 <p className="mt-3 text-sm text-muted-foreground">{copy.bio}</p>
                 <div className="mt-auto flex gap-2 pt-5">

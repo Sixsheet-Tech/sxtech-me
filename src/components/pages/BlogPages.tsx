@@ -96,6 +96,7 @@ export function BlogIndexPage() {
   return (
     <PageShell>
       <Section
+        as="h1"
         eyebrow={t.blog.eyebrow}
         title={
           <>

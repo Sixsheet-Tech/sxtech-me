@@ -13,7 +13,7 @@ import { useLocalePath, useT } from "@/lib/i18n";
 import { SERVICES } from "@/lib/services";
 import { num } from "@/lib/site-content";
 import workshopImage from "@/assets/workshop/belief-founders.jpg";
-import ctaCity from "@/assets/profile/cta-city.jpg";
+import ctaLight from "@/assets/profile/pillar-ai.jpg";
 
 /** /services — overview of the three services and how to choose between them. */
 export function ServicesHubPage() {
@@ -53,12 +53,12 @@ export function ServicesHubPage() {
       </Section>
       <Journey />
       <Proof />
-      <CtaBand image={ctaCity} />
+      <CtaBand image={ctaLight} />
     </PageShell>
   );
 }
 
-/** Transform → Build → Grow: how the services connect into one path. */
+/** Create → Build → Transform: how the services connect into one path. */
 function Journey() {
   const t = useT();
   const h = t.servicesHub;

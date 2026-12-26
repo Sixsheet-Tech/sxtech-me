@@ -22,7 +22,7 @@ import { CtaBand, Eyebrow, PageShell, Section } from "@/components/site/Shell";
 import { useT } from "@/lib/i18n";
 import popcontProduct from "@/assets/profile/popcont-product.jpg";
 import capturesProduct from "@/assets/profile/captures-product.jpg";
-import ctaCity from "@/assets/profile/cta-city.jpg";
+import ctaLight from "@/assets/profile/pillar-ai.jpg";
 
 export function PlatformsPage() {
   const p = useT().platformsPage;
@@ -45,7 +45,7 @@ export function PlatformsPage() {
       <OtherVentures />
       <BuildAndPartner />
       <CoInvest />
-      <CtaBand image={ctaCity} />
+      <CtaBand image={ctaLight} />
     </PageShell>
   );
 }

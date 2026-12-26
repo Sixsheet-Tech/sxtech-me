@@ -1,6 +1,6 @@
 # sxtech.me — SIXSHEET Tech website
 
-Company site for **Sixsheet Tech Co., Ltd.** (บริษัท ซิกชีทเทค จำกัด), an AI transformation company.
+Company site for **Sixsheet Tech Co., Ltd.** (บริษัท ซิกชีทเทค จำกัด), a **Creative Tech & AI** company (positioning since Dec 2026; previously "AI transformation company").
 Live at https://sxtech.me. Owner/maintainer: Krit (Kritchapon Choktananan), GitHub `terry-sixsheet`.
 
 ## Stack & deploy
@@ -13,20 +13,21 @@ Live at https://sxtech.me. Owner/maintainer: Krit (Kritchapon Choktananan), GitH
 
 ## Languages (i18n)
 - **English is the default at `/`; Thai lives under `/th/*`.** Old `/en/*` URLs 301 to the root.
-- `src/lib/i18n.ts`: `useT()`, `useLang()`, `useLocalePath()`, `pageHead(lang, page)` (title, canonical, hreflang), `PAGE_PATHS`.
+- `src/lib/i18n.ts`: `useT()`, `useLang()`, `useLocalePath()`, `PAGE_PATHS`.
 - All copy is in `src/lib/content/en.ts` (defines the `Dict` shape) and `th.ts` (must have the same keys). Every page route exists twice: `src/routes/x.tsx` and `src/routes/th/x.tsx`.
 - Thai copy: professional tone; brand/framework names stay in English.
 
 ## Site map
 - `/` home · `/industries` · `/ventures` (PopCont, Captures, partners, co-invest) · `/about` · `/contact`
-- **Services (3):** `/services` hub · `/services/ai-transformation` (01 Transform) · `/services/forward-deployed-ai` (02 Build) · `/services/ai-content-studio` (03 Grow, powered by PopCont). List in `src/lib/services.ts`; shared UI in `src/components/site/ServiceBlocks.tsx`; copy in `serviceCatalog`, `servicesHub`, `serviceFaq`, `contentStudio`.
+- **Services (3):** `/services` hub · `/services/ai-content-studio` (01 Create, powered by PopCont) · `/services/forward-deployed-ai` (02 Build) · `/services/ai-transformation` (03 Transform). List in `src/lib/services.ts`; shared UI in `src/components/site/ServiceBlocks.tsx`; copy in `serviceCatalog`, `servicesHub`, `serviceFaq`, `contentStudio`.
 - **Blog ("Insights"):** `/blog`, `/blog/<slug>`; author pages `/team/<ter|kho|j|krit>`. Posts are Markdown in `content/blog/<slug>/{en,th}.md` — see `content/blog/README.md`. `status: draft` = dev-only, noindex.
 - **Client pitch decks (private links):** `/pitch/<slug>` full-screen viewer, noindex, not in sitemap. Registry `src/lib/pitches.ts`; files in `public/pitch/<slug>/`. Current: `asus-expertbook-a7-kprxdg`.
+- `/llms.txt` (generated from the English copy, `src/routes/llms[.]txt.tsx`) summarises the company for AI assistants.
 - `/sitemap.xml` (generated, `src/routes/sitemap[.]xml.tsx`), `public/robots.txt` (allows AI crawlers).
-- SEO: JSON-LD in `src/lib/seo.ts` (Organization with founders, BlogPosting→Person with LinkedIn `sameAs`, FAQPage, ProfilePage). Inject via a route head's `scripts: [ldScript(...)]`.
+- SEO: JSON-LD in `src/lib/seo.ts` (Organization with founders and services, WebSite, Service, BreadcrumbList, BlogPosting→Person with LinkedIn `sameAs`, FAQPage, ProfilePage). `pageHead(lang, page)` builds a page's title, canonical, hreflang and JSON-LD; `serviceFaq` / `companyFaq` copy feeds both the visible FAQ and FAQPage. Inject extras via a route head's `scripts: [ldScript(...)]`.
 
 ## Brand & assets
-- Wordmark next to the logo: **"AI TRANSFORMATION"** (not "SIXSHEET Tech"). Company name in copy/meta stays "SIXSHEET Tech".
+- Wordmark next to the logo: **"CREATIVE TECH & AI"** (not "SIXSHEET Tech"). Slogan: "Creativity, engineered.". Company name in copy/meta stays "SIXSHEET Tech".
 - Logo "SX." in two variants: `src/assets/sx-mark-dark.png` (ink, light backgrounds — default) and `sx-mark-light.png` (white, dark surfaces like the CTA band). `<Logo onDark />` for dark surfaces. Favicons swap by color scheme (`public/favicon-*.png`).
 - Photos: use **real workshop photos** (`src/assets/workshop/`), not AI-generated imagery, where people/experience are shown. **Participants' faces and name badges must be blurred; never use photos showing the PIR Academy client.** Only J and Kho (founders) stay unblurred.
 - PopCont samples for AI Content Studio come from Pop Feed (https://popcont.ai/feed), optimized into `public/content-studio/`.

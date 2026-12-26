@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, FileCheck2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BrainCircuit, Cpu, Palette } from "lucide-react";
 import {
   CtaBand,
   Eyebrow,
@@ -7,16 +7,16 @@ import {
   ImageCard,
   PageShell,
   PrimaryButton,
-  Rule,
   Section,
 } from "@/components/site/Shell";
 import { ServiceCards } from "@/components/site/ServiceBlocks";
-import { INDUSTRY_IMAGES, MOMENT_IMAGES, PILLAR_IMAGES, WHY_IMAGES, num } from "@/lib/site-content";
+import { INDUSTRY_IMAGES, MOMENT_IMAGES, WHY_IMAGES, num } from "@/lib/site-content";
 import { useLocalePath, useT } from "@/lib/i18n";
 import heroHall from "@/assets/workshop/hero-hall.jpg";
 import beliefFounders from "@/assets/workshop/belief-founders.jpg";
-import ctaCity from "@/assets/profile/cta-city.jpg";
+import ctaLight from "@/assets/profile/pillar-ai.jpg";
 import popcontProduct from "@/assets/profile/popcont-product.jpg";
+import capturesBooth from "@/assets/profile/captures-booth.jpg";
 import capturesProduct from "@/assets/profile/captures-product.jpg";
 
 export function HomePage() {
@@ -30,7 +30,7 @@ export function HomePage() {
       <IndustriesTeaser />
       <Platforms />
       <Why />
-      <CtaBand image={ctaCity} />
+      <CtaBand image={ctaLight} />
     </PageShell>
   );
 }
@@ -78,13 +78,64 @@ function Hero() {
       </div>
       <div className="relative">
         <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-primary opacity-25 blur-3xl" />
-        <img
-          src={heroHall}
-          alt=""
-          className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-elevated"
-        />
+        <HeroCollage />
       </div>
     </section>
+  );
+}
+
+/** Our own work as Creative / Tech / AI: a PopCont clip, Captures and a real workshop. */
+function HeroCollage() {
+  const [creative, tech, ai] = useT().pillars;
+  return (
+    <div className="grid aspect-[4/5] grid-cols-2 grid-rows-[2fr_3fr] gap-3 md:gap-4">
+      <HeroTile label={creative.key} className="row-span-2">
+        <video
+          src="/content-studio/vid-unboxing.mp4"
+          poster="/content-studio/vid-unboxing.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          className="h-full w-full object-cover"
+        />
+      </HeroTile>
+      <HeroTile label={tech.key}>
+        <img
+          src={capturesBooth}
+          alt="Captures photobooth software"
+          className="h-full w-full object-cover"
+        />
+      </HeroTile>
+      <HeroTile label={ai.key}>
+        <img
+          src={heroHall}
+          alt="SIXSHEET Tech AI workshop"
+          className="h-full w-full object-cover"
+        />
+      </HeroTile>
+    </div>
+  );
+}
+
+function HeroTile({
+  label,
+  className = "",
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={`relative min-h-0 overflow-hidden rounded-3xl shadow-elevated ${className}`}>
+      {children}
+      <span className="font-display absolute bottom-3 left-3 rounded-full bg-card px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-foreground md:bottom-4 md:left-4 md:text-sm">
+        {label}
+      </span>
+    </div>
   );
 }
 
@@ -134,20 +185,46 @@ function CoreBelief() {
   );
 }
 
+const PILLAR_ICONS = [Palette, Cpu, BrainCircuit];
+
+/** Creative × Tech × AI as one joined panel. */
 function PillarCards() {
   const t = useT();
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {t.pillars.map((p, i) => (
-        <ImageCard key={p.key} image={PILLAR_IMAGES[i]}>
-          <div className="font-display text-lg font-extrabold uppercase text-foreground">
-            {p.key}
+    <div className="grid overflow-hidden rounded-[2rem] bg-gradient-ink text-white md:grid-cols-3">
+      {t.pillars.map((p, i) => {
+        const Icon = PILLAR_ICONS[i];
+        return (
+          <div
+            key={p.key}
+            className="relative flex flex-col border-white/15 p-8 not-first:border-t md:p-10 md:not-first:border-l md:not-first:border-t-0"
+          >
+            {i > 0 && (
+              <span
+                aria-hidden
+                className="absolute -top-5 left-8 grid h-10 w-10 place-items-center rounded-full bg-white text-xl font-bold text-[color:var(--brand-violet)] md:-left-5 md:top-10"
+              >
+                ×
+              </span>
+            )}
+            <Icon className="h-7 w-7 text-[color:var(--brand-lilac)] md:ml-4" />
+            <div className="font-display mt-5 text-4xl font-extrabold uppercase leading-none md:ml-4 md:text-5xl">
+              {p.key}
+            </div>
+            <div className="mt-6 text-lg font-semibold text-[color:var(--brand-lilac)] md:ml-4">
+              {p.title}
+            </div>
+            <p className="mt-2 text-white/75 md:ml-4">{p.line}</p>
+            <div className="mt-auto flex flex-wrap gap-2 pt-8 md:ml-4">
+              {p.traits.map((tr) => (
+                <span key={tr} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium">
+                  {tr}
+                </span>
+              ))}
+            </div>
           </div>
-          <Rule />
-          <div className="font-semibold text-[color:var(--brand-indigo)]">{p.title}</div>
-          <p className="mt-1 text-sm text-muted-foreground">{p.line}</p>
-        </ImageCard>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -158,9 +235,7 @@ function Formula() {
     <Section>
       <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-center md:justify-between">
         <h2 className="text-3xl font-extrabold uppercase leading-[1.05] text-foreground md:text-5xl">
-          Business × People
-          <br />
-          Technology × AI
+          Creative × Tech × AI
         </h2>
         <div className="flex items-center gap-4">
           <ArrowRight className="h-10 w-10 text-brand" />

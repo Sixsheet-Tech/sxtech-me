@@ -3,10 +3,6 @@
  * All translatable copy lives in src/lib/content/{th,en}.ts and is matched
  * to these arrays by index.
  */
-import pillarBusiness from "@/assets/profile/pillar-business.jpg";
-import pillarPeople from "@/assets/profile/pillar-people.jpg";
-import pillarTechnology from "@/assets/profile/pillar-technology.jpg";
-import pillarAi from "@/assets/profile/pillar-ai.jpg";
 import momentScale from "@/assets/profile/moment-scale.jpg";
 import momentExecution from "@/assets/profile/moment-execution.jpg";
 import momentAi from "@/assets/profile/moment-ai.jpg";
@@ -42,7 +38,6 @@ export const CONTACT = {
     "เลขที่ 15 ห้อง A124 ซอยประดิพัทธ์ 17 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
 };
 
-export const PILLAR_IMAGES = [pillarBusiness, pillarPeople, pillarTechnology, pillarAi];
 export const MOMENT_IMAGES = [momentScale, momentExecution, momentAi, momentGrowth];
 export const PROCESS_IMAGES = [stepDiscover, stepDesign, stepBuild, stepAdopt];
 export const EXPERTISE_IMAGES = [expExecutive, expMarketing, expCreative, expProductivity];

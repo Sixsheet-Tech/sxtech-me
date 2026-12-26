@@ -5,9 +5,9 @@
 export const en = {
   meta: {
     home: {
-      title: "SIXSHEET Tech — We Build & Transform Businesses, Powered by AI",
+      title: "SIXSHEET Tech — Creative Tech & AI Company",
       description:
-        "We don’t just advise on AI — we build it into your business. SIXSHEET Tech partners with your team to identify opportunities, engineer AI-powered workflows and transform how your business operates.",
+        "SIXSHEET Tech is a creative tech and AI company in Bangkok. Creatives, engineers and AI specialists in one team, turning ideas into content, products and systems people use.",
     },
     fde: {
       title: "Forward Deployed AI Engineering — SIXSHEET Tech",
@@ -15,9 +15,9 @@ export const en = {
         "From AI potential to business performance. Our engineers work inside your team to find high-value opportunities, build AI into your real workflows and turn them into measurable results. Start with a Transformation Sprint.",
     },
     services: {
-      title: "Services — AI Transformation, Forward Deployed AI & AI Content Studio | SIXSHEET Tech",
+      title: "Services — AI Content Studio, Forward Deployed AI & AI Transformation | SIXSHEET Tech",
       description:
-        "Three ways we put AI to work: transform your team with AI training and strategy, build AI systems with Forward Deployed AI engineers, and grow your brand with AI Content Studio.",
+        "Creative, tech and AI in three services: create content with AI Content Studio, build AI systems with Forward Deployed AI engineers, and transform how your team works with AI training and strategy.",
     },
     industries: {
       title: "Industry Focus — Results That Matter | SIXSHEET Tech",
@@ -27,20 +27,20 @@ export const en = {
     platforms: {
       title: "Platforms & Ventures — SIXSHEET Tech",
       description:
-        "We don’t only advise — we build & operate. PopCont, Captures Booth and the ventures we’ve designed, built and run ourselves.",
+        "Creative tech and AI products we designed, built and run ourselves: PopCont, Captures Booth and more ventures.",
     },
     about: {
-      title: "About — SIXSHEET Tech",
+      title: "About — A Creative Tech & AI Company | SIXSHEET Tech",
       description:
-        "Our vision: to make transformation possible for every business. Meet the team — built on decades of real experience in transformation, AI, creative and technology.",
+        "Our vision: to put creative technology and AI within reach of every business. Meet the team behind it, with decades of real experience across business, creative, technology and AI.",
     },
     contact: {
       title: "Contact Us — SIXSHEET Tech",
       description:
-        "Let’s build what’s next. Tell us about your business challenge — AI transformation, in-house training, or a platform to build.",
+        "Let’s build what’s next. Tell us about your idea or business challenge: content, an AI system, in-house training or a platform to build.",
     },
     blog: {
-      title: "Insights — Field Notes on AI Transformation | SIXSHEET Tech",
+      title: "Insights — Field Notes on Creative Tech & AI | SIXSHEET Tech",
       description:
         "Practical articles from the SIXSHEET Tech founders on AI adoption, AI training and AI-powered workflows — written from real workshops and real implementations.",
     },
@@ -72,8 +72,8 @@ export const en = {
   },
 
   footer: {
-    tagline: "A transformation company. We build & transform businesses — powered by AI.",
-    slogan: "Transformation creates a brighter tomorrow.",
+    tagline: "A creative tech & AI company. We turn ideas into content, products and systems people use.",
+    slogan: "Creativity, engineered.",
     explore: "Explore",
     contact: "Contact",
     registration: "Registration no.",
@@ -81,7 +81,7 @@ export const en = {
   },
 
   cta: {
-    slogan: "Transformation creates a brighter tomorrow.",
+    slogan: "Creativity, engineered.",
     titleA: "Let’s Build",
     titleB: "What’s Next.",
     button: "Let’s Talk",
@@ -92,31 +92,35 @@ export const en = {
     popularCourse: "Popular course",
   },
 
-  vision: "To make transformation possible for every business.",
+  vision: "To put creative technology and AI within reach of every business.",
   mission:
-    "We partner with businesses to turn ambition into action — transforming people, processes, and technology through practical AI, real-world expertise, and solutions we build together.",
+    "We bring creatives, engineers and AI specialists into one team, and work with businesses to turn ideas into content, products and systems that people use and that move the business forward.",
   principles: ["Simple to understand", "Practical to apply", "Built to create real impact"],
 
   pillars: [
     {
-      key: "Business",
-      title: "Define the Future.",
-      line: "Turn ambition into direction.",
-      traits: ["Strategy", "Growth", "Execution"],
+      key: "Creative",
+      title: "Ideas people care about.",
+      line: "Concept, story and design that give a brand its own voice.",
+      traits: ["Concept", "Design", "Content"],
     },
     {
-      key: "People",
-      title: "Empower the Change.",
-      line: "Turn potential into performance.",
-      traits: ["Capability", "Mindset", "Adaptation"],
+      key: "Tech",
+      title: "Engineering that ships.",
+      line: "Platforms, apps and integrations built to run every day.",
+      traits: ["Platforms", "Apps", "Integrations"],
     },
-    { key: "Technology", title: "Build What Matters.", line: "Turn ideas into solutions.", traits: [] as string[] },
-    { key: "AI", title: "Accelerate What's Next.", line: "Turn possibilities into impact.", traits: [] as string[] },
+    {
+      key: "AI",
+      title: "Intelligence that scales it.",
+      line: "AI in the work itself, so teams make more and move faster.",
+      traits: ["Agents", "Automation", "AI skills"],
+    },
   ],
 
   moments: [
-    { title: "Ready to scale", quote: "We're growing, but our organization and systems can't keep up." },
-    { title: "Stuck in execution", quote: "We know where we want to go, but struggle to make it happen." },
+    { title: "Ready to scale", quote: "We're growing, but our content and systems can't keep up." },
+    { title: "Ideas waiting to be built", quote: "We have good ideas, but no team that can both design and build them." },
     { title: "Ready for AI", quote: "We know AI matters, but where does it create real business value?" },
     {
       title: "Searching for the next growth engine",
@@ -313,15 +317,15 @@ export const en = {
   ],
 
   home: {
-    heroEyebrow: "A Transformation Company",
-    heroA: "We don’t just advise on AI.",
-    heroB: "We build it into your business.",
+    heroEyebrow: "A Creative Tech & AI Company",
+    heroA: "Creative ideas,",
+    heroB: "built with ",
     heroC: "",
-    heroBTail: "",
+    heroBTail: "tech & AI.",
     heroBreak: true,
     heroSub:
-      "SIXSHEET Tech partners with your team to identify opportunities, engineer AI-powered workflows, and transform the way your business operates — from strategy to real-world execution.",
-    ctaPrimary: "Explore AI Transformation",
+      "Creatives, engineers and AI specialists in one team. We work with your business to turn ideas into content, products and systems that people use every day.",
+    ctaPrimary: "See our services",
     ctaSecondary: "Build With Us",
     fdeTitle: "Forward Deployed AI Engineering",
     fdeLine:
@@ -334,20 +338,20 @@ export const en = {
       "Our engineers work inside your team — with your people, processes, data and existing systems — to find a high-value workflow, build AI into it and take it into daily operations.",
     fdeCta: "Explore Forward Deployed AI",
     beliefEyebrow: "Our Core Belief",
-    beliefA: "Real transformation happens when both the ",
-    beliefB: "business",
-    beliefC: " and the ",
-    beliefD: "people",
-    beliefE: " evolve together.",
-    beliefSub1: "Technology enables transformation.",
-    beliefSub2: "People make it happen.",
+    beliefA: "The best work happens when ",
+    beliefB: "creative",
+    beliefC: " and ",
+    beliefD: "technology",
+    beliefE: " are built together.",
+    beliefSub1: "Creativity gives people a reason to care.",
+    beliefSub2: "Technology and AI make it work at scale.",
     impactA: "Real business",
     impactB: "impact",
     momentsEyebrow: "Who we work with",
-    momentsA: "We work with businesses at critical moments of ",
-    momentsB: "change.",
-    momentsClose: "Different businesses. Different challenges. One common need:",
-    momentsWord: "Transformation.",
+    momentsA: "We work with teams that have ",
+    momentsB: "something to build.",
+    momentsClose: "Different businesses. Different challenges. One team for all of it:",
+    momentsWord: "Creative. Tech. AI.",
     servicesEyebrow: "Our Services",
     servicesTitle: "AI Transformation & Capability Building",
     servicesBadge: "In-house Training",
@@ -363,7 +367,7 @@ export const en = {
     industriesA: "Where we create the ",
     industriesB: "most impact.",
     platformsEyebrow: "Our Platforms",
-    platformsA: "We run our own AI products —",
+    platformsA: "We run our own creative tech and AI products —",
     platformsB: "so we know ",
     platformsC: "what production takes.",
     platformsSub:
@@ -379,7 +383,7 @@ export const en = {
   },
 
   services: {
-    heroEyebrow: "Service 01 · AI Transformation",
+    heroEyebrow: "Service 03 · AI Transformation",
     titleA: "Transform how ",
     titleB: "your team works.",
     leadStrong: "Strategy, training and change — built around your business.",
@@ -405,7 +409,7 @@ export const en = {
     plainEyebrow: "Forward Deployed, in plain English",
     plainTitle: "We don’t advise from the outside. We build from the inside.",
     plainBody:
-      "A forward deployed team works inside your business — with your people, processes, data and existing systems — until the solution runs in daily operations and your team can own it. AI Transformation is what we deliver; forward deployed is how we deliver it.",
+      "A forward deployed team works inside your business — with your people, processes, data and existing systems — until the solution runs in daily operations and your team can own it.",
     principles: [
       { title: "Business-first", body: "Start with business outcomes, not AI tools." },
       { title: "Build with the team", body: "Work directly with your people, processes, data and existing systems." },
@@ -548,11 +552,11 @@ export const en = {
   about: {
     eyebrow: "Vision & Mission",
     visionLabel: "Our vision",
-    visionA: "To make transformation possible for every ",
-    visionB: "business.",
+    visionA: "To put creative technology and AI within reach of ",
+    visionB: "every business.",
     missionLabel: "Our mission",
     pillarsEyebrow: "What we bring together",
-    pillarsA: "Business × People × Technology × AI → ",
+    pillarsA: "Creative × Tech × AI → ",
     pillarsB: "real business impact.",
     teamEyebrow: "Our team",
     teamA: "Built on decades of ",
@@ -566,7 +570,7 @@ export const en = {
     eyebrow: "Contact",
     titleA: "Let’s build ",
     titleB: "what’s next.",
-    sub: "Tell us where your business is today and where you want to go — scaling, execution, AI adoption or your next growth engine. We’ll reply within one business day.",
+    sub: "Tell us about your idea and where your business is today: content, a product to build, AI adoption or your next growth engine. We’ll reply within one business day.",
     newInquiry: "New inquiry",
     name: "Name",
     namePh: "Your name",
@@ -575,7 +579,7 @@ export const en = {
     company: "Company",
     companyPh: "Company (optional)",
     message: "How can we help?",
-    messagePh: "Tell us about your business challenge, team, or the AI program you have in mind.",
+    messagePh: "Tell us about your idea, business challenge, or the AI program you have in mind.",
     send: "Send message",
     sent: "Your email app should open with the message ready to send. Prefer email directly?",
     subject: "Project inquiry",
@@ -591,7 +595,7 @@ export const en = {
   blog: {
     eyebrow: "Insights",
     titleA: "Field notes on ",
-    titleB: "AI transformation.",
+    titleB: "creative tech & AI.",
     subtitle:
       "What we learn from running AI workshops and building AI into real teams — written by the founders who do the work.",
     readMore: "Read article",
@@ -664,16 +668,16 @@ export const en = {
     poweredBy: "Powered by PopCont",
     items: [
       {
-        verb: "Transform",
-        name: "AI Transformation",
-        tagline: "Transform your team",
+        verb: "Create",
+        name: "AI Content Studio",
+        tagline: "Create your content",
         short:
-          "Help your people adopt AI with confidence — executive strategy, in-house training and redesigned workflows.",
-        need: "Your team should be using AI every day, but adoption is patchy.",
-        deliver: "Executive AI strategy, role-based training, workflow redesign and change management.",
-        outcome: "A team that uses AI with confidence, plus a clear roadmap.",
-        model: "Workshops or 4–12 week programs",
-        cta: "Explore AI Transformation",
+          "A done-for-you content team for images, video and campaigns — creative direction by people, production powered by PopCont.",
+        need: "You need more content, faster, without growing the team.",
+        deliver: "Social content, product images, short-form video and ad creatives.",
+        outcome: "On-brand content ready to post every month, with reporting.",
+        model: "Monthly content partnership",
+        cta: "Explore AI Content Studio",
       },
       {
         verb: "Build",
@@ -688,35 +692,35 @@ export const en = {
         cta: "Explore Forward Deployed AI",
       },
       {
-        verb: "Grow",
-        name: "AI Content Studio",
-        tagline: "Grow your brand",
+        verb: "Transform",
+        name: "AI Transformation",
+        tagline: "Transform your team",
         short:
-          "A done-for-you content team for images, video and campaigns — creative direction by people, production powered by PopCont.",
-        need: "You need more content, faster, without growing the team.",
-        deliver: "Social content, product images, short-form video and ad creatives.",
-        outcome: "On-brand content ready to post every month, with reporting.",
-        model: "Monthly content partnership",
-        cta: "Explore AI Content Studio",
+          "Help your people adopt AI with confidence — executive strategy, in-house training and redesigned workflows.",
+        need: "Your team should be using AI every day, but adoption is patchy.",
+        deliver: "Executive AI strategy, role-based training, workflow redesign and change management.",
+        outcome: "A team that uses AI with confidence, plus a clear roadmap.",
+        model: "Workshops or 4–12 week programs",
+        cta: "Explore AI Transformation",
       },
     ],
   },
 
   servicesHub: {
     eyebrow: "Our Services",
-    titleA: "Three ways we put ",
-    titleB: "AI to work.",
-    sub: "Transform your team. Build your systems. Grow your brand. Start with the challenge in front of you — each service stands on its own and works even better together.",
+    titleA: "Creative, tech and AI. ",
+    titleB: "Three ways to work with us.",
+    sub: "Create your content. Build your systems. Transform your team. Start with the challenge in front of you — each service stands on its own and works even better together.",
     ctaPrimary: "Book a consultation",
     ctaSecondary: "Compare services",
     chooserEyebrow: "Where to start",
     chooserA: "Find the right service ",
     chooserB: "for your challenge.",
-    journeyEyebrow: "Transform → Build → Grow",
+    journeyEyebrow: "Create → Build → Transform",
     journeyA: "One partner, ",
-    journeyB: "from first workshop to full scale.",
+    journeyB: "from first idea to everyday use.",
     journeySub:
-      "Many clients start with one service and add the next as they grow. Teams that understand AI spot better use cases, the systems we build free up time, and content engines turn it into growth.",
+      "Start with any service and add the next when you need it. Content puts your ideas in front of people, the systems we build carry them further, and training gives your team the skills to run it all with AI.",
     proofEyebrow: "Built on real work",
     proofA: "Experience you can ",
     proofB: "see.",
@@ -725,6 +729,37 @@ export const en = {
       { v: "211K+", l: "pieces of content created on PopCont" },
       { v: "159+", l: "brands on our content platform" },
       { v: "5", l: "platforms and ventures we built and run" },
+    ],
+  },
+
+  companyFaq: {
+    eyebrow: "FAQ",
+    title: "About SIXSHEET Tech, in short",
+    items: [
+      {
+        q: "What is SIXSHEET Tech?",
+        a: "SIXSHEET Tech (Sixsheet Tech Co., Ltd.) is a creative tech and AI company based in Bangkok, Thailand. It brings creatives, engineers and AI specialists into one team that turns ideas into content, products and systems people use.",
+      },
+      {
+        q: "What does “Creative Tech & AI” mean?",
+        a: "Creative tech is the use of technology to bring creative ideas to life, from branded content to interactive event experiences. We add AI to the work itself, so ideas can be produced faster, personalized and run at scale.",
+      },
+      {
+        q: "What services does SIXSHEET Tech offer?",
+        a: "Three services: AI Content Studio creates images, video and campaigns every month; Forward Deployed AI builds AI agents, automation and integrations inside your team; and AI Transformation covers executive strategy, in-house training and adoption.",
+      },
+      {
+        q: "Does SIXSHEET Tech still offer AI transformation and training?",
+        a: "Yes. AI Transformation is one of our three services, with one to two day workshops and programs of four to twelve weeks, in Thai or English.",
+      },
+      {
+        q: "Which products has SIXSHEET Tech built?",
+        a: "We build and run PopCont, an AI marketing and content platform for Thai businesses, and Captures, a photobooth and event tech platform, along with other ventures.",
+      },
+      {
+        q: "Who founded SIXSHEET Tech?",
+        a: "SIXSHEET Tech is led by its four founders: Thanawin Ratametha (CEO), Schwat Tangboontina (Chief Growth Officer), Settha (Chief Marketing Officer) and Kritchapon Choktananan (Chief Technology Officer).",
+      },
     ],
   },
 
@@ -767,7 +802,7 @@ export const en = {
         a: "With a short discovery to agree on one high-value workflow, followed by build sprints with clear milestones.",
       },
     ],
-    grow: [
+    create: [
       {
         q: "What does AI Content Studio produce?",
         a: "Social posts and captions, product and lifestyle images, short-form video for Reels and TikTok, ad creatives and campaign assets.",
@@ -788,7 +823,7 @@ export const en = {
   },
 
   contentStudio: {
-    eyebrow: "Service 03 · AI Content Studio",
+    eyebrow: "Service 01 · AI Content Studio",
     titleA: "Agency-quality content, ",
     titleB: "at the speed of AI.",
     sub: "A done-for-you content team for brands that need more images, video and campaigns every month. Our creatives set the direction; PopCont, our own AI content platform, powers production.",

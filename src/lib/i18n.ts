@@ -51,28 +51,3 @@ export const PAGE_PATHS = {
   contact: "/contact",
   blog: "/blog",
 } as const;
-
-/** Per-page <head>: localized title/description, canonical and hreflang alternates. */
-export function pageHead(lang: Lang, page: keyof typeof PAGE_PATHS) {
-  const { title, description } = DICTS[lang].meta[page];
-  const path = PAGE_PATHS[page];
-  const url = SITE + localePath(lang, path);
-  return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:url", content: url },
-      { property: "og:locale", content: lang === "th" ? "th_TH" : "en_US" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-    ],
-    links: [
-      { rel: "canonical", href: url },
-      { rel: "alternate", hrefLang: "en", href: SITE + path },
-      { rel: "alternate", hrefLang: "th", href: SITE + localePath("th", path) },
-      { rel: "alternate", hrefLang: "x-default", href: SITE + path },
-    ],
-  };
-}

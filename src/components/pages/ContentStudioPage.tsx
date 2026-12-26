@@ -19,7 +19,7 @@ import { OtherServices, ServiceFaq } from "@/components/site/ServiceBlocks";
 import { useT } from "@/lib/i18n";
 import { num } from "@/lib/site-content";
 import popcontProduct from "@/assets/profile/popcont-product.jpg";
-import ctaCity from "@/assets/profile/cta-city.jpg";
+import ctaLight from "@/assets/profile/pillar-ai.jpg";
 
 /* Samples from Pop Feed (popcont.ai/feed), optimised into public/content-studio/. */
 const MEDIA = "/content-studio";
@@ -98,9 +98,9 @@ export function ContentStudioPage() {
       <Compare />
       <Platform />
       <Engage />
-      <ServiceFaq service="grow" />
-      <OtherServices current="grow" />
-      <CtaBand image={ctaCity} titleA={s.ctaTitleA} titleB={s.ctaTitleB} button={s.ctaButton} />
+      <ServiceFaq service="create" />
+      <OtherServices current="create" />
+      <CtaBand image={ctaLight} titleA={s.ctaTitleA} titleB={s.ctaTitleB} button={s.ctaButton} />
     </PageShell>
   );
 }
