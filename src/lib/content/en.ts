@@ -20,9 +20,9 @@ export const en = {
         "Creative, tech and AI in three services: create content with AI Content Studio, build AI systems with Forward Deployed AI engineers, and transform how your team works with AI training and strategy.",
     },
     industries: {
-      title: "Industry Focus — Results That Matter | SIXSHEET Tech",
+      title: "AI for Ad Agencies, Production Houses & SMEs | SIXSHEET Tech",
       description:
-        "Results that matter in your industry: grow sales without growing headcount in retail and consumer brands, personalize every guest experience in hospitality, and scale expert knowledge in financial and professional services.",
+        "SIXSHEET Tech helps ad agencies, production houses and SMEs in Thailand use AI: more pitch ideas and ad versions, faster production, and a simple first step into AI transformation.",
     },
     platforms: {
       title: "Platforms & Ventures — SIXSHEET Tech",
@@ -60,7 +60,7 @@ export const en = {
     home: "Home",
     services: "Services",
     fde: "Forward Deployed AI",
-    industries: "Industries",
+    industries: "Who We Help",
     platforms: "Platforms",
     about: "About",
     contact: "Contact",
@@ -198,81 +198,27 @@ export const en = {
     },
   ],
 
-  industries: [
+  /** Client types, in the same order as AUDIENCE_PATHS in IndustriesPage.tsx. */
+  audiences: [
     {
-      title: "Retail, FMCG & Consumer Brands",
-      tag: "AI-Powered Growth",
-      outcome: "Grow sales and engagement — without growing headcount.",
-      from: "Campaigns and content produced manually, one channel at a time",
-      to: "An AI-powered growth engine that plans, produces, publishes and learns",
-      results: [
-        { dir: "up", label: "Campaigns launched" },
-        { dir: "up", label: "Content per marketer" },
-        { dir: "up", label: "Engagement & conversion" },
-        { dir: "down", label: "Cost per content" },
-      ],
-      areas: ["Marketing & Content", "Commerce & Sales", "Customer Engagement", "Process Automation"],
-      areaOutcomes: [
-        "Always-on, on-brand content at scale",
-        "Faster responses, more conversions",
-        "Personalized messages for every segment",
-        "Fewer manual hours in back-office work",
-      ],
-      cta: "Start a sprint for Retail & Consumer",
+      name: "Ad agencies",
+      need: "More ideas in every pitch, more versions of every ad, with the same team.",
+      helps: ["Pitch visuals", "Ad variations", "Interactive event ideas"],
+      cta: "AI Content Studio",
     },
     {
-      title: "Hospitality, Tourism & Wellness",
-      tag: "AI-Powered Experience",
-      outcome: "Deliver a personal experience to every guest — at scale.",
-      from: "Generic communication and manual service tasks",
-      to: "Personalized journeys from discovery to loyalty",
-      results: [
-        { dir: "up", label: "Direct bookings" },
-        { dir: "down", label: "Guest response time" },
-        { dir: "up", label: "Repeat visits" },
-        { dir: "up", label: "Staff time with guests" },
-      ],
-      areas: ["Customer Journey", "Personalization & Engagement", "Service Productivity", "Content & Marketing"],
-      areaOutcomes: [
-        "More direct bookings, from discovery to stay",
-        "Relevant offers that bring guests back",
-        "Instant answers, less admin for staff",
-        "Fresh destination content, always on",
-      ],
-      cta: "Start a sprint for Hospitality",
+      name: "Production houses",
+      need: "Show clients the idea before the shoot, and finish faster after it.",
+      helps: ["Storyboards", "AI images and video", "Hands-on team training"],
+      cta: "AI Creative Production Lab",
     },
     {
-      title: "Financial & Professional Services",
-      tag: "AI-Powered Knowledge",
-      outcome: "Turn expert knowledge into faster, scalable service.",
-      from: "Experts buried in documents, searches and repetitive requests",
-      to: "AI that finds, drafts and answers — so experts focus on judgment",
-      results: [
-        { dir: "down", label: "Document turnaround" },
-        { dir: "down", label: "Time spent searching" },
-        { dir: "up", label: "Consistent client answers" },
-        { dir: "up", label: "Data-driven decisions" },
-      ],
-      areas: ["Knowledge & Documents", "Productivity & Automation", "Customer Service AI", "Business Intelligence"],
-      areaOutcomes: [
-        "Find answers and draft documents faster",
-        "Less repetitive work per case",
-        "Consistent answers, any time",
-        "Decisions backed by your own data",
-      ],
-      cta: "Start a sprint for Financial Services",
+      name: "SMEs starting with AI",
+      need: "Start with the one job that takes the most time. Expand when it works.",
+      helps: ["Content and posts", "Customer replies", "Documents and reports"],
+      cta: "AI Transformation",
     },
-  ] as {
-    title: string;
-    tag: string;
-    outcome: string;
-    from: string;
-    to: string;
-    results: { dir: "up" | "down"; label: string }[];
-    areas: string[];
-    areaOutcomes: string[];
-    cta: string;
-  }[],
+  ],
 
   why: [
     {
@@ -347,7 +293,7 @@ export const en = {
     beliefSub2: "Technology and AI make it work at scale.",
     impactA: "Real business",
     impactB: "impact",
-    momentsEyebrow: "Who we work with",
+    momentsEyebrow: "Sound familiar?",
     momentsA: "We work with teams that have ",
     momentsB: "something to build.",
     momentsClose: "Different businesses. Different challenges. One team for all of it:",
@@ -363,9 +309,9 @@ export const en = {
     servicesCta: "See how we work",
     processLabel: "From learning to real impact",
     expertiseLabel: "Transformation expertise",
-    industriesEyebrow: "Industry Focus",
-    industriesA: "Where we create the ",
-    industriesB: "most impact.",
+    industriesEyebrow: "Who we help",
+    industriesA: "Creative teams and SMEs ",
+    industriesB: "ready to use AI.",
     platformsEyebrow: "Our Platforms",
     platformsA: "We run our own creative tech and AI products —",
     platformsB: "so we know ",
@@ -476,17 +422,11 @@ export const en = {
   },
 
   industriesPage: {
-    eyebrow: "Industry Focus",
-    titleA: "Results that matter ",
-    titleB: "in your industry.",
-    sub: "Three industries where people, data and AI move the numbers that matter most — and where our team has built, operated and delivered before.",
-    fromLabel: "From",
-    toLabel: "To",
-    resultsLabel: "Results we target",
-    closing:
-      "Start with a Transformation Sprint — we’ll identify the first workflow where AI moves these results in your business.",
-    closingNote: "Not in these industries? Every sprint starts from your business challenge.",
-    closingCta: "Start with a Transformation Sprint",
+    eyebrow: "Who we help",
+    titleA: "Creative teams and SMEs ",
+    titleB: "ready to use AI.",
+    sub: "We work best with teams that make things every day and want to make more of them, better and faster.",
+    note: "Doing something else? Tell us what you want to build.",
   },
 
   platformsPage: {
@@ -751,6 +691,10 @@ export const en = {
       {
         q: "Does SIXSHEET Tech still offer AI transformation and training?",
         a: "Yes. AI Transformation is one of our three services, with one to two day workshops and programs of four to twelve weeks, in Thai or English.",
+      },
+      {
+        q: "Who does SIXSHEET Tech work with?",
+        a: "Mainly ad agencies, production houses and SMEs that want to start using AI. Agencies and production houses use us for ideas, images and video; SMEs usually start with one time-consuming job and expand from there.",
       },
       {
         q: "Which products has SIXSHEET Tech built?",

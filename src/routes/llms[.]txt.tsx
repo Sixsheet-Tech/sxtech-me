@@ -25,7 +25,7 @@ function llms() {
     "## Company",
     [
       link("About", "/about", t.meta.about.description),
-      link("Industries", "/industries", t.meta.industries.description),
+      link("Who we help", "/industries", t.meta.industries.description),
       link("Platforms and ventures", "/ventures", t.meta.platforms.description),
       link("Contact", "/contact", t.meta.contact.description),
       ...TEAM.map((m, i) => link(m.name, `/team/${m.slug}`, t.team[i].role)),

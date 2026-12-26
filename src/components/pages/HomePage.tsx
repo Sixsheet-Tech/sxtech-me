@@ -9,8 +9,9 @@ import {
   PrimaryButton,
   Section,
 } from "@/components/site/Shell";
+import { AudienceList } from "@/components/pages/IndustriesPage";
 import { ServiceCards } from "@/components/site/ServiceBlocks";
-import { INDUSTRY_IMAGES, MOMENT_IMAGES, WHY_IMAGES, num } from "@/lib/site-content";
+import { MOMENT_IMAGES, WHY_IMAGES, num } from "@/lib/site-content";
 import { useLocalePath, useT } from "@/lib/i18n";
 import heroHall from "@/assets/workshop/hero-hall.jpg";
 import beliefFounders from "@/assets/workshop/belief-founders.jpg";
@@ -27,7 +28,7 @@ export function HomePage() {
       <Formula />
       <Moments />
       <ServicesOverview />
-      <IndustriesTeaser />
+      <Audiences />
       <Platforms />
       <Why />
       <CtaBand image={ctaLight} />
@@ -303,10 +304,8 @@ function ServicesOverview() {
   );
 }
 
-function IndustriesTeaser() {
-  const t = useT();
-  const h = t.home;
-  const L = useLocalePath();
+function Audiences() {
+  const h = useT().home;
   return (
     <Section
       eyebrow={h.industriesEyebrow}
@@ -317,24 +316,7 @@ function IndustriesTeaser() {
         </>
       }
     >
-      <div className="grid gap-5 lg:grid-cols-3">
-        {t.industries.map((ind, i) => (
-          <Link key={ind.title} to={L("/industries")} className="block">
-            <ImageCard image={INDUSTRY_IMAGES[i]}>
-              <div className="flex items-baseline gap-3">
-                <span className="text-3xl font-light text-brand">{num(i)}</span>
-                <div className="font-display text-lg font-extrabold uppercase leading-tight text-foreground">
-                  {ind.title}
-                </div>
-              </div>
-              <div className="mt-2 text-xs font-semibold uppercase tracking-wide text-brand">
-                {ind.tag}
-              </div>
-              <p className="mt-2 font-semibold leading-snug text-foreground">{ind.outcome}</p>
-            </ImageCard>
-          </Link>
-        ))}
-      </div>
+      <AudienceList />
     </Section>
   );
 }

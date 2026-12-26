@@ -15,9 +15,6 @@ import expExecutive from "@/assets/profile/exp-executive.jpg";
 import expMarketing from "@/assets/profile/exp-marketing.jpg";
 import expCreative from "@/assets/profile/exp-creative.jpg";
 import expProductivity from "@/assets/profile/exp-productivity.jpg";
-import indRetail from "@/assets/profile/ind-retail.jpg";
-import indHospitality from "@/assets/profile/ind-hospitality.jpg";
-import indFinancial from "@/assets/profile/ind-financial.jpg";
 import whySimple from "@/assets/workshop/why-simple.jpg";
 import whyReality from "@/assets/workshop/why-reality.jpg";
 import whyPractitioners from "@/assets/workshop/why-practitioners.jpg";
@@ -41,7 +38,6 @@ export const CONTACT = {
 export const MOMENT_IMAGES = [momentScale, momentExecution, momentAi, momentGrowth];
 export const PROCESS_IMAGES = [stepDiscover, stepDesign, stepBuild, stepAdopt];
 export const EXPERTISE_IMAGES = [expExecutive, expMarketing, expCreative, expProductivity];
-export const INDUSTRY_IMAGES = [indRetail, indHospitality, indFinancial];
 export const WHY_IMAGES = [whySimple, whyReality, whyPractitioners, whyBeyond];
 
 /** Two-digit index label used on numbered cards ("01", "02", …). */

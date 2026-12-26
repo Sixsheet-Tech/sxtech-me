@@ -18,7 +18,7 @@ Live at https://sxtech.me. Owner/maintainer: Krit (Kritchapon Choktananan), GitH
 - Thai copy: professional tone; brand/framework names stay in English.
 
 ## Site map
-- `/` home · `/industries` · `/ventures` (PopCont, Captures, partners, co-invest) · `/about` · `/contact`
+- `/` home · `/industries` ("Who We Help": ad agencies, production houses, SMEs starting with AI — keep it one short list) · `/ventures` (PopCont, Captures, partners, co-invest) · `/about` · `/contact`
 - **Services (3):** `/services` hub · `/services/ai-content-studio` (01 Create, powered by PopCont) · `/services/forward-deployed-ai` (02 Build) · `/services/ai-transformation` (03 Transform). List in `src/lib/services.ts`; shared UI in `src/components/site/ServiceBlocks.tsx`; copy in `serviceCatalog`, `servicesHub`, `serviceFaq`, `contentStudio`.
 - **Blog ("Insights"):** `/blog`, `/blog/<slug>`; author pages `/team/<ter|kho|j|krit>`. Posts are Markdown in `content/blog/<slug>/{en,th}.md` — see `content/blog/README.md`. `status: draft` = dev-only, noindex.
 - **Client pitch decks (private links):** `/pitch/<slug>` full-screen viewer, noindex, not in sitemap. Registry `src/lib/pitches.ts`; files in `public/pitch/<slug>/`. Current: `asus-expertbook-a7-kprxdg`.
