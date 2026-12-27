@@ -1,6 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
-  Check,
   Clapperboard,
   Image as ImageIcon,
   Layers,
@@ -40,10 +40,26 @@ const GALLERY: { type: "img" | "vid"; name: string }[] = [
 ];
 const POP_FEED = "https://popcont.ai/feed";
 
+/** Muted looping sample. The poster shows first; the video loads once it nears the screen. */
 export function Clip({ name, className = "" }: { name: string; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "200px" },
+    );
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
   return (
     <video
-      src={`${MEDIA}/vid-${name}.mp4`}
+      ref={ref}
+      src={near ? `${MEDIA}/vid-${name}.mp4` : undefined}
       poster={`${MEDIA}/vid-${name}.jpg`}
       autoPlay
       muted
@@ -228,7 +244,6 @@ function Gallery() {
 
 function Compare() {
   const s = useT().contentStudio;
-  const last = s.compareCols.length - 1;
   return (
     <Section eyebrow={s.compareEyebrow} title={s.compareTitle}>
       <div className="overflow-x-auto rounded-[2rem] border border-border/80 bg-card">
@@ -236,13 +251,8 @@ function Compare() {
           <thead>
             <tr className="border-b border-border/80">
               <th className="p-5" />
-              {s.compareCols.map((col, i) => (
-                <th
-                  key={col}
-                  className={`p-5 font-display text-base font-extrabold ${
-                    i === last ? "bg-secondary text-brand" : "text-foreground"
-                  }`}
-                >
+              {s.compareCols.map((col) => (
+                <th key={col} className="p-5 font-display text-base font-extrabold text-foreground">
                   {col}
                 </th>
               ))}
@@ -255,11 +265,7 @@ function Compare() {
                   {row.label}
                 </th>
                 {row.values.map((v, i) => (
-                  <td
-                    key={i}
-                    className={`p-5 ${i === last ? "bg-secondary font-semibold text-foreground" : "text-foreground/75"}`}
-                  >
-                    {i === last && <Check className="mr-2 inline h-4 w-4 text-brand" />}
+                  <td key={i} className="p-5 text-foreground/85">
                     {v}
                   </td>
                 ))}

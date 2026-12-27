@@ -22,6 +22,8 @@ Live at https://sxtech.me. Owner/maintainer: Krit (Kritchapon Choktananan), GitH
 - **Services (3):** `/services` hub · `/services/ai-content-studio` (01 Create, powered by PopCont) · `/services/forward-deployed-ai` (02 Build) · `/services/ai-transformation` (03 Transform). List in `src/lib/services.ts`; shared UI in `src/components/site/ServiceBlocks.tsx`; copy in `serviceCatalog`, `servicesHub`, `serviceFaq`, `contentStudio`.
 - **Blog ("Insights"):** `/blog`, `/blog/<slug>`; author pages `/team/<ter|kho|j|krit>`. Posts are Markdown in `content/blog/<slug>/{en,th}.md` — see `content/blog/README.md`. `status: draft` = dev-only, noindex.
 - **Client pitch decks (private links):** `/pitch/<slug>` full-screen viewer, noindex, not in sitemap. Registry `src/lib/pitches.ts`; files in `public/pitch/<slug>/`. Current: `asus-expertbook-a7-kprxdg`.
+- **Contact form:** `POST /api/contact` (`src/routes/api/contact.tsx`) emails enquiries through Resend; needs `RESEND_API_KEY` in DigitalOcean (see docs/SETUP.md). Without it the form says it was not sent and offers email. CTAs to `/contact` carry `?topic=` for the current service page.
+- `/privacy` (PDPA notice) — keep it in line with what the site actually collects.
 - `/llms.txt` (generated from the English copy, `src/routes/llms[.]txt.tsx`) summarises the company for AI assistants.
 - `/sitemap.xml` (generated, `src/routes/sitemap[.]xml.tsx`), `public/robots.txt` (allows AI crawlers).
 - SEO: JSON-LD in `src/lib/seo.ts` (Organization with founders and services, WebSite, Service, BreadcrumbList, BlogPosting→Person with LinkedIn `sameAs`, FAQPage, ProfilePage). `pageHead(lang, page)` builds a page's title, canonical, hreflang and JSON-LD; `serviceFaq` / `companyFaq` copy feeds both the visible FAQ and FAQPage. Inject extras via a route head's `scripts: [ldScript(...)]`.
@@ -39,5 +41,6 @@ Ter (Thanawin Ratametha, CEO) · Kho (Schwat Tangboontina, CGO — AI strategy &
 - The user writes in Thai; reply in Thai.
 - Commit/push only when asked; the user says "push" / "push to prd/production" = push `main` (deploys live). After pushing, wait for the deploy and test the live URLs.
 - Pushing client material (e.g. pitch decks) may be blocked by the auto-mode classifier; if so, commit locally and ask the user to confirm or run `git push origin main` themselves.
+- No prices on the site, and never criticise or compare against other agencies: agencies are clients.
 - Don't invent numbers, client names or quotes in copy; flag anything written on a founder's behalf for their review.
 - Image tooling used before: `sharp` (in a scratch folder), Poppler `pdftoppm` (PDF → slides), `ffmpeg` (video re-encode).

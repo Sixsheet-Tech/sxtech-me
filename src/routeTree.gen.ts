@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as HumanTransformRouteImport } from './routes/human-transform'
@@ -24,6 +25,7 @@ import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as ThVenturesRouteImport } from './routes/th/ventures'
+import { Route as ThPrivacyRouteImport } from './routes/th/privacy'
 import { Route as ThIndustriesRouteImport } from './routes/th/industries'
 import { Route as ThForwardDeployedAiRouteImport } from './routes/th/forward-deployed-ai'
 import { Route as ThContactRouteImport } from './routes/th/contact'
@@ -39,6 +41,7 @@ import { Route as EnIndustriesRouteImport } from './routes/en/industries'
 import { Route as EnContactRouteImport } from './routes/en/contact'
 import { Route as EnAboutRouteImport } from './routes/en/about'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ThServicesIndexRouteImport } from './routes/th/services/index'
 import { Route as ThBlogIndexRouteImport } from './routes/th/blog/index'
 import { Route as ThTeamMemberRouteImport } from './routes/th/team/$member'
@@ -55,6 +58,11 @@ const VenturesRoute = VenturesRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -120,6 +128,11 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const ThVenturesRoute = ThVenturesRouteImport.update({
   id: '/th/ventures',
   path: '/th/ventures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThPrivacyRoute = ThPrivacyRouteImport.update({
+  id: '/th/privacy',
+  path: '/th/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThIndustriesRoute = ThIndustriesRouteImport.update({
@@ -199,6 +212,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ThServicesIndexRoute = ThServicesIndexRouteImport.update({
   id: '/th/services/',
   path: '/th/services/',
@@ -247,8 +265,10 @@ export interface FileRoutesByFullPath {
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
+  '/api/contact': typeof ApiContactRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
@@ -264,6 +284,7 @@ export interface FileRoutesByFullPath {
   '/th/contact': typeof ThContactRoute
   '/th/forward-deployed-ai': typeof ThForwardDeployedAiRoute
   '/th/industries': typeof ThIndustriesRoute
+  '/th/privacy': typeof ThPrivacyRoute
   '/th/ventures': typeof ThVenturesRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
@@ -286,8 +307,10 @@ export interface FileRoutesByTo {
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
+  '/api/contact': typeof ApiContactRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
@@ -303,6 +326,7 @@ export interface FileRoutesByTo {
   '/th/contact': typeof ThContactRoute
   '/th/forward-deployed-ai': typeof ThForwardDeployedAiRoute
   '/th/industries': typeof ThIndustriesRoute
+  '/th/privacy': typeof ThPrivacyRoute
   '/th/ventures': typeof ThVenturesRoute
   '/blog': typeof BlogIndexRoute
   '/en': typeof EnIndexRoute
@@ -326,8 +350,10 @@ export interface FileRoutesById {
   '/human-transform': typeof HumanTransformRoute
   '/industries': typeof IndustriesRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/ventures': typeof VenturesRoute
+  '/api/contact': typeof ApiContactRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
@@ -343,6 +369,7 @@ export interface FileRoutesById {
   '/th/contact': typeof ThContactRoute
   '/th/forward-deployed-ai': typeof ThForwardDeployedAiRoute
   '/th/industries': typeof ThIndustriesRoute
+  '/th/privacy': typeof ThPrivacyRoute
   '/th/ventures': typeof ThVenturesRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
@@ -367,8 +394,10 @@ export interface FileRouteTypes {
     | '/human-transform'
     | '/industries'
     | '/llms.txt'
+    | '/privacy'
     | '/sitemap.xml'
     | '/ventures'
+    | '/api/contact'
     | '/blog/$slug'
     | '/en/about'
     | '/en/contact'
@@ -384,6 +413,7 @@ export interface FileRouteTypes {
     | '/th/contact'
     | '/th/forward-deployed-ai'
     | '/th/industries'
+    | '/th/privacy'
     | '/th/ventures'
     | '/blog/'
     | '/en/'
@@ -406,8 +436,10 @@ export interface FileRouteTypes {
     | '/human-transform'
     | '/industries'
     | '/llms.txt'
+    | '/privacy'
     | '/sitemap.xml'
     | '/ventures'
+    | '/api/contact'
     | '/blog/$slug'
     | '/en/about'
     | '/en/contact'
@@ -423,6 +455,7 @@ export interface FileRouteTypes {
     | '/th/contact'
     | '/th/forward-deployed-ai'
     | '/th/industries'
+    | '/th/privacy'
     | '/th/ventures'
     | '/blog'
     | '/en'
@@ -445,8 +478,10 @@ export interface FileRouteTypes {
     | '/human-transform'
     | '/industries'
     | '/llms.txt'
+    | '/privacy'
     | '/sitemap.xml'
     | '/ventures'
+    | '/api/contact'
     | '/blog/$slug'
     | '/en/about'
     | '/en/contact'
@@ -462,6 +497,7 @@ export interface FileRouteTypes {
     | '/th/contact'
     | '/th/forward-deployed-ai'
     | '/th/industries'
+    | '/th/privacy'
     | '/th/ventures'
     | '/blog/'
     | '/en/'
@@ -485,8 +521,10 @@ export interface RootRouteChildren {
   HumanTransformRoute: typeof HumanTransformRoute
   IndustriesRoute: typeof IndustriesRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VenturesRoute: typeof VenturesRoute
+  ApiContactRoute: typeof ApiContactRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EnAboutRoute: typeof EnAboutRoute
   EnContactRoute: typeof EnContactRoute
@@ -502,6 +540,7 @@ export interface RootRouteChildren {
   ThContactRoute: typeof ThContactRoute
   ThForwardDeployedAiRoute: typeof ThForwardDeployedAiRoute
   ThIndustriesRoute: typeof ThIndustriesRoute
+  ThPrivacyRoute: typeof ThPrivacyRoute
   ThVenturesRoute: typeof ThVenturesRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EnIndexRoute: typeof EnIndexRoute
@@ -530,6 +569,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -621,6 +667,13 @@ declare module '@tanstack/react-router' {
       path: '/th/ventures'
       fullPath: '/th/ventures'
       preLoaderRoute: typeof ThVenturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/th/privacy': {
+      id: '/th/privacy'
+      path: '/th/privacy'
+      fullPath: '/th/privacy'
+      preLoaderRoute: typeof ThPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/th/industries': {
@@ -728,6 +781,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/th/services/': {
       id: '/th/services/'
       path: '/th/services'
@@ -789,8 +849,10 @@ const rootRouteChildren: RootRouteChildren = {
   HumanTransformRoute: HumanTransformRoute,
   IndustriesRoute: IndustriesRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VenturesRoute: VenturesRoute,
+  ApiContactRoute: ApiContactRoute,
   BlogSlugRoute: BlogSlugRoute,
   EnAboutRoute: EnAboutRoute,
   EnContactRoute: EnContactRoute,
@@ -806,6 +868,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThContactRoute: ThContactRoute,
   ThForwardDeployedAiRoute: ThForwardDeployedAiRoute,
   ThIndustriesRoute: ThIndustriesRoute,
+  ThPrivacyRoute: ThPrivacyRoute,
   ThVenturesRoute: ThVenturesRoute,
   BlogIndexRoute: BlogIndexRoute,
   EnIndexRoute: EnIndexRoute,

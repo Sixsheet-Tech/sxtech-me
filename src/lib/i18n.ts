@@ -49,5 +49,6 @@ export const PAGE_PATHS = {
   platforms: "/ventures",
   about: "/about",
   contact: "/contact",
+  privacy: "/privacy",
   blog: "/blog",
 } as const;

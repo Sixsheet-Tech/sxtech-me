@@ -54,6 +54,17 @@ gh auth status              # ต้อง login แล้ว
 git -C "D:\My Claude Code Projects\sxtech-me" status   # ต้อง up to date กับ origin/main
 ```
 
+## ฟอร์มติดต่อ (ตั้งค่าใน DigitalOcean ครั้งเดียว)
+
+ฟอร์มส่งอีเมลผ่าน [Resend](https://resend.com) ถ้ายังไม่ตั้งค่า ฟอร์มจะแจ้งลูกค้าว่ายังส่งไม่สำเร็จและให้ส่งทางอีเมลแทน
+
+1. สมัคร Resend แล้วเพิ่มและยืนยันโดเมน `sxtech.me` (เพิ่ม DNS record ตามที่ Resend แสดง)
+2. สร้าง API key แบบส่งอีเมลอย่างเดียว
+3. DigitalOcean → App → Settings → Environment Variables เพิ่ม `RESEND_API_KEY` และเลือก Encrypt
+4. ไม่บังคับ: `CONTACT_TO` (ผู้รับ ค่าเดิม contact@sxtech.me) และ `CONTACT_FROM` (ผู้ส่ง ค่าเดิม website@sxtech.me)
+
+ห้ามใส่ API key ในโค้ดหรือแชท
+
 ## ของที่อยู่นอก repo (ย้ายแยก)
 
 - **ไฟล์ต้นฉบับ** เช่น PDF pitch ต้นฉบับ (88MB) และรูปเวิร์กช็อปที่ยังไม่ได้แต่ง อยู่ที่ `OneDrive\Desktop` ถ้า login OneDrive บัญชีเดิมจะ sync มาเอง

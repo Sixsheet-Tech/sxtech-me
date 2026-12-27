@@ -57,8 +57,8 @@ function Hero() {
           {h.heroSub}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <PrimaryButton to="/services">{h.ctaPrimary}</PrimaryButton>
-          <GhostButton to="/services/forward-deployed-ai">{h.ctaSecondary}</GhostButton>
+          <PrimaryButton to="/contact">{h.ctaPrimary}</PrimaryButton>
+          <GhostButton to="/services">{h.ctaSecondary}</GhostButton>
         </div>
         <Link
           to={L("/services/forward-deployed-ai")}

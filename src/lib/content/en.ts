@@ -34,6 +34,10 @@ export const en = {
       description:
         "Our vision: to put creative technology and AI within reach of every business. Meet the team behind it, with decades of real experience across business, creative, technology and AI.",
     },
+    privacy: {
+      title: "Privacy Policy | SIXSHEET Tech",
+      description: "How SIXSHEET Tech collects, uses and protects the personal data you send us through sxtech.me.",
+    },
     contact: {
       title: "Contact Us — SIXSHEET Tech",
       description:
@@ -52,7 +56,7 @@ export const en = {
     contentStudio: {
       title: "AI Content Studio — Done-for-you Content, Images & Video, Powered by PopCont | SIXSHEET Tech",
       description:
-        "Agency-quality content at the speed of AI. Social content, product images, short-form video and ad creatives every month — creative direction by our team, production powered by PopCont.",
+        "Campaign-ready content at the speed of AI. Social content, product images, short-form video and ad creatives every month — creative direction by our team, production powered by PopCont.",
     },
   },
 
@@ -65,7 +69,9 @@ export const en = {
     about: "About",
     contact: "Contact",
     blog: "Insights",
-    letsTalk: "Let’s Talk",
+    letsTalk: "Free 30-min consultation",
+    privacy: "Privacy",
+    call: "Call",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     switchTo: "เปลี่ยนเป็นภาษาไทย",
@@ -84,7 +90,7 @@ export const en = {
     slogan: "Creativity, engineered.",
     titleA: "Let’s Build",
     titleB: "What’s Next.",
-    button: "Let’s Talk",
+    button: "Free 30-min consultation",
   },
 
   common: {
@@ -271,8 +277,8 @@ export const en = {
     heroBreak: true,
     heroSub:
       "Creatives, engineers and AI specialists in one team. We work with your business to turn ideas into content, products and systems that people use every day.",
-    ctaPrimary: "See our services",
-    ctaSecondary: "Build With Us",
+    ctaPrimary: "Free 30-min consultation",
+    ctaSecondary: "See our services",
     fdeTitle: "Forward Deployed AI Engineering",
     fdeLine:
       "Business understanding, engineering and implementation in one team — working alongside your people to take AI from opportunity to production.",
@@ -334,7 +340,7 @@ export const en = {
     titleB: "your team works.",
     leadStrong: "Strategy, training and change — built around your business.",
     lead: "We help leaders find where AI creates value, train teams on their real work, and redesign workflows so AI becomes part of how the company runs.",
-    ctaPrimary: "Book a consultation",
+    ctaPrimary: "Find your first AI task",
     ctaSecondary: "All services",
     processEyebrow: "How we work",
     processA: "From learning to ",
@@ -429,7 +435,23 @@ export const en = {
     note: "Doing something else? Tell us what you want to build.",
   },
 
+  privacyPage: {
+    eyebrow: "Privacy",
+    title: "Privacy policy",
+    intro: "This page explains what personal data we collect through sxtech.me, why we collect it and how you can control it, in line with Thailand’s Personal Data Protection Act (PDPA).",
+    sections: [
+      { title: "What we collect", body: "The details you enter in the contact form: your name, email, message and, if you choose, your phone number or LINE ID and company. We receive the same kind of details when you email or call us." },
+      { title: "Why we use it", body: "To reply to your enquiry, prepare a proposal and work with you if you become a client. We do not sell your data." },
+      { title: "Who handles it", body: "Our team, and the service providers that host this website and deliver our email. These providers may process data outside Thailand." },
+      { title: "How long we keep it", body: "As long as we need it to handle your enquiry or our work together, or as the law requires." },
+      { title: "Cookies", body: "This website does not use advertising cookies. Our hosting and security providers may set cookies needed to keep the site running safely." },
+      { title: "Your rights", body: "You can ask to see, correct, delete or receive a copy of your data, object to its use, or withdraw consent. You can also complain to Thailand’s Personal Data Protection Committee. To make a request, email us." },
+    ],
+    updated: "Last updated: 27 December 2026",
+  },
+
   studioBand: {
+    brief: "Send us a brief",
     eyebrow: "AI Content Studio",
     titleA: "Hand us the brief. ",
     titleB: "Our studio makes it.",
@@ -441,7 +463,7 @@ export const en = {
       },
       {
         title: "A wide partner network",
-        body: "We bring in partners from many companies, including BytePlus, to fit each job.",
+        body: "We bring in the right partners from many companies to fit each job.",
       },
     ],
     cta: "See AI Content Studio",
@@ -528,7 +550,7 @@ export const en = {
     eyebrow: "Contact",
     titleA: "Let’s build ",
     titleB: "what’s next.",
-    sub: "Tell us about your idea and where your business is today: content, a product to build, AI adoption or your next growth engine. We’ll reply within one business day.",
+    sub: "Start with a free 30-minute consultation, with no commitment. Tell us about your idea and where your business is today: content, a product to build, AI adoption or your next growth engine. We’ll reply within one business day.",
     newInquiry: "New inquiry",
     name: "Name",
     namePh: "Your name",
@@ -538,8 +560,19 @@ export const en = {
     companyPh: "Company (optional)",
     message: "How can we help?",
     messagePh: "Tell us about your idea, business challenge, or the AI program you have in mind.",
+    topicLabel: "What do you need?",
+    topicOther: "Not sure yet",
+    phone: "Phone or LINE ID",
+    phonePh: "Optional",
     send: "Send message",
-    sent: "Your email app should open with the message ready to send. Prefer email directly?",
+    sending: "Sending…",
+    sentTitle: "Message received. Thank you.",
+    sentBody: "We’ll reply within one business day.",
+    failed: "Your message was not sent. Your text is still here. Please send it by email or call us.",
+    invalid: "Please check your name, email and message, then try again.",
+    failedEmail: "Send by email",
+    privacyNote: "We use these details to reply to your enquiry.",
+    privacyLink: "Privacy policy",
     subject: "Project inquiry",
     labelEmail: "Email",
     labelPhone: "Phone",
@@ -669,7 +702,7 @@ export const en = {
     titleA: "Creative, tech and AI. ",
     titleB: "Three ways to work with us.",
     sub: "Create your content. Build your systems. Transform your team. Start with the challenge in front of you — each service stands on its own and works even better together.",
-    ctaPrimary: "Book a consultation",
+    ctaPrimary: "Free 30-min consultation",
     ctaSecondary: "Compare services",
     chooserEyebrow: "Where to start",
     chooserA: "Find the right service ",
@@ -748,8 +781,8 @@ export const en = {
     ],
     build: [
       {
-        q: "How is Forward Deployed AI different from hiring a software agency?",
-        a: "Our engineers work inside your team, learn how the work is really done, and stay until the solution runs in daily operations — not just until a handover.",
+        q: "How does the Forward Deployed AI team work with ours?",
+        a: "Our engineers work inside your team, learn how the work is really done, and stay until the solution runs in daily operations.",
       },
       {
         q: "What kind of systems do you build?",
@@ -786,17 +819,17 @@ export const en = {
 
   contentStudio: {
     eyebrow: "Service 01 · AI Content Studio",
-    titleA: "Agency-quality content, ",
+    titleA: "Campaign-ready content, ",
     titleB: "at the speed of AI.",
-    sub: "A done-for-you content team for brands that need more images, video and campaigns every month. Our creatives set the direction; PopCont, our own AI content platform, powers production.",
-    ctaPrimary: "Book a consultation",
+    sub: "A production team for brands, agencies and production houses that need more images, video and campaigns. Our creatives set the direction; PopCont, our own AI content platform, powers production.",
+    ctaPrimary: "Send us a brief",
     ctaSecondary: "See the work",
     problemEyebrow: "Sound familiar?",
     problemTitle: "Content demand keeps growing. Teams don’t.",
     problems: [
       { title: "Too much to make", body: "Every channel wants fresh posts, stories, videos and ads — every single week." },
-      { title: "Agencies are slow and costly", body: "Long briefs, many rounds and high fees make it hard to keep up." },
-      { title: "Quality is inconsistent", body: "Freelancers and quick DIY tools leave the brand looking different every time." },
+      { title: "Deadlines keep getting closer", body: "Campaigns, launches and trends move faster than production time allows." },
+      { title: "Consistency is hard to keep", body: "With more channels and more people involved, the brand can start to look different from post to post." },
     ],
     offerEyebrow: "What we create",
     offerA: "Everything your channels ",
@@ -824,14 +857,14 @@ export const en = {
     gallerySub:
       "A selection from Pop Feed — content created on PopCont for businesses in food, hospitality, fashion, events and more.",
     galleryCta: "See more on Pop Feed",
-    compareEyebrow: "Why AI Content Studio",
-    compareTitle: "The strengths of an agency and an in-house team, together.",
-    compareCols: ["Traditional agency", "In-house team", "AI Content Studio"],
+    compareEyebrow: "Ways to work with us",
+    compareTitle: "Behind your team, or directly with your brand.",
+    compareCols: ["Agencies & production houses", "Brands & SMEs"],
     compareRows: [
-      { label: "Speed", values: ["Weeks per campaign", "Limited by headcount", "Days, not weeks"] },
-      { label: "Volume", values: ["Priced per piece", "Capped by team size", "Scales with your plan"] },
-      { label: "Brand consistency", values: ["Depends on the team", "Good", "Locked in with Brand DNA"] },
-      { label: "Cost", values: ["High", "Salaries and tools", "Predictable monthly plan"] },
+      { label: "You bring", values: ["A client brief, concept or storyboard", "Your brand, products and goals"] },
+      { label: "We do", values: ["Produce the images, video and versions you need", "Plan, direct and produce your content"] },
+      { label: "Creative lead", values: ["Your team leads. We follow your direction", "Our creatives lead. You approve"] },
+      { label: "How it runs", values: ["Scoped to each brief", "A monthly partnership"] },
     ],
     platformEyebrow: "The platform behind the studio",
     platformTitle: "PopCont — our own AI content platform.",
@@ -847,7 +880,7 @@ export const en = {
     ],
     ctaTitleA: "Ready for content",
     ctaTitleB: "that keeps up?",
-    ctaButton: "Book a consultation",
+    ctaButton: "Send us a brief",
   },
 };
 

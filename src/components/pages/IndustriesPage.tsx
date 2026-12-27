@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Handshake, Wand2 } from "lucide-react";
 import { Clip } from "@/components/pages/ContentStudioPage";
-import { CtaBand, Eyebrow, PageShell, Section } from "@/components/site/Shell";
+import { CtaBand, Eyebrow, PageShell, Section, useContactSearch } from "@/components/site/Shell";
 import { PAGE_PATHS, useLocalePath, useT } from "@/lib/i18n";
 import handsOn from "@/assets/workshop/why-beyond.jpg";
 import ctaLight from "@/assets/profile/pillar-ai.jpg";
@@ -113,6 +113,7 @@ const STUDIO_CLIPS = ["food", "beverage", "unboxing"];
 function StudioBand() {
   const s = useT().studioBand;
   const L = useLocalePath();
+  const contactSearch = useContactSearch("create");
   return (
     <Section className="md:pt-10">
       <div className="grid items-center gap-10 rounded-[2rem] bg-gradient-ink p-8 text-white md:p-12 lg:grid-cols-[1.2fr_1fr]">
@@ -137,12 +138,21 @@ function StudioBand() {
               );
             })}
           </ul>
-          <Link
-            to={L(PAGE_PATHS.contentStudio)}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--brand-ink)] hover:bg-white/90"
-          >
-            {s.cta} <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link
+              to={L("/contact")}
+              search={contactSearch}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[color:var(--brand-ink)] hover:bg-white/90"
+            >
+              {s.brief} <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to={L(PAGE_PATHS.contentStudio)}
+              className="text-sm font-semibold text-white underline-offset-4 hover:underline"
+            >
+              {s.cta}
+            </Link>
+          </div>
         </div>
         <div className="grid grid-cols-3 gap-3">
           {STUDIO_CLIPS.map((c) => (

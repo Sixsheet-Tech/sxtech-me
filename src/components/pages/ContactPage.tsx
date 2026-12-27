@@ -1,13 +1,14 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Building2, Hash, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, Hash, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Eyebrow, PageShell, Section } from "@/components/site/Shell";
+import { TOPICS, validateContactSearch, type Topic } from "@/lib/contact";
 import { CONTACT, TEAM } from "@/lib/site-content";
-import { useLocalePath, useT } from "@/lib/i18n";
+import { useLang, useLocalePath, useT } from "@/lib/i18n";
 
 export function ContactPage() {
   const c = useT().contactPage;
@@ -19,7 +20,9 @@ export function ContactPage() {
           {c.titleA}
           <span className="text-brand">{c.titleB}</span>
         </h1>
-        <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground md:text-lg">{c.sub}</p>
+        <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground md:text-lg">
+          {c.sub}
+        </p>
       </section>
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
@@ -33,60 +36,180 @@ export function ContactPage() {
 
 function ContactForm() {
   const c = useT().contactPage;
-  const [sent, setSent] = useState(false);
+  const services = useT().serviceCatalog.items;
+  const lang = useLang();
+  const L = useLocalePath();
+  const topic = useRouterState({
+    select: (s) => validateContactSearch(s.location.search as Record<string, unknown>).topic,
+  });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed" | "invalid">("idle");
+  const [mailto, setMailto] = useState("");
+  const topicLabels = [...services.map((s) => s.name), c.topicOther];
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const company = String(data.get("company") || "").trim();
-    const message = String(data.get("message") || "").trim();
-    const subject = `${c.subject}${name ? ` — ${name}` : ""}`;
-    const body = `${c.name}: ${name}\n${c.email}: ${email}\n${c.company}: ${company}\n\n${message}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const picked = topicLabels[TOPICS.indexOf(d.topic as Topic)] ?? c.topicOther;
+    const body = [
+      `${c.name}: ${d.name}`,
+      `${c.email}: ${d.email}`,
+      `${c.phone}: ${d.phone}`,
+      `${c.company}: ${d.company}`,
+      `${c.topicLabel}: ${picked}`,
+      "",
+      d.message,
+    ].join("\n");
+    setMailto(
+      `mailto:${CONTACT.email}?subject=${encodeURIComponent(`${c.subject} — ${d.name}`)}&body=${encodeURIComponent(body)}`,
+    );
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...d, lang }),
+      });
+      setStatus(res.ok ? "sent" : res.status === 400 ? "invalid" : "failed");
+    } catch {
+      setStatus("failed");
+    }
   };
 
+  if (status === "sent") {
+    return (
+      <div
+        role="status"
+        className="grid place-content-center justify-items-center rounded-[2rem] border border-border/80 bg-card p-10 text-center shadow-elevated"
+      >
+        <CheckCircle2 className="h-12 w-12 text-brand" />
+        <p className="mt-5 text-2xl font-extrabold text-foreground">{c.sentTitle}</p>
+        <p className="mt-2 text-muted-foreground">{c.sentBody}</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="rounded-[2rem] border border-border/80 bg-card p-8 shadow-elevated md:p-10">
-      <div className="eyebrow text-xs font-semibold uppercase tracking-[0.2em] text-brand">{c.newInquiry}</div>
-      <form onSubmit={onSubmit} className="mt-6 space-y-5">
+    <div className="rounded-[2rem] border border-border/80 bg-card p-6 shadow-elevated md:p-10">
+      <div className="eyebrow text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+        {c.newInquiry}
+      </div>
+      <form key={topic} onSubmit={onSubmit} className="mt-6 space-y-5">
+        <fieldset>
+          <legend className="text-sm font-medium">{c.topicLabel}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {TOPICS.map((value, i) => (
+              <label
+                key={value}
+                className="cursor-pointer rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground has-[:checked]:border-foreground has-[:checked]:bg-foreground has-[:checked]:text-background has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring"
+              >
+                <input
+                  type="radio"
+                  name="topic"
+                  value={value}
+                  defaultChecked={value === (topic ?? "other")}
+                  className="sr-only"
+                />
+                {topicLabels[i]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="name">{c.name}</Label>
-            <Input id="name" name="name" required placeholder={c.namePh} />
+            <Input
+              id="name"
+              name="name"
+              required
+              maxLength={120}
+              autoComplete="name"
+              placeholder={c.namePh}
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">{c.email}</Label>
-            <Input id="email" name="email" type="email" required placeholder={c.emailPh} />
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              required
+              maxLength={200}
+              autoComplete="email"
+              placeholder={c.emailPh}
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="phone">{c.phone}</Label>
+            <Input
+              id="phone"
+              name="phone"
+              maxLength={80}
+              autoComplete="tel"
+              placeholder={c.phonePh}
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="company">{c.company}</Label>
+            <Input
+              id="company"
+              name="company"
+              maxLength={160}
+              autoComplete="organization"
+              placeholder={c.companyPh}
+            />
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="company">{c.company}</Label>
-          <Input id="company" name="company" placeholder={c.companyPh} />
-        </div>
-        <div className="space-y-2">
           <Label htmlFor="message">{c.message}</Label>
-          <Textarea id="message" name="message" required rows={5} placeholder={c.messagePh} />
+          <Textarea
+            id="message"
+            name="message"
+            required
+            maxLength={5000}
+            rows={5}
+            placeholder={c.messagePh}
+          />
         </div>
+        {/* Honeypot for bots; hidden from people and assistive tech. */}
+        <input
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          className="absolute -left-[9999px] h-px w-px"
+        />
         <Button
           type="submit"
           size="lg"
+          disabled={status === "sending"}
           className="h-12 w-full rounded-full bg-gradient-primary px-8 text-base font-semibold text-white shadow-glow hover:opacity-95"
         >
-          {c.send} <ArrowRight className="ml-2 h-4 w-4" />
+          {status === "sending" ? c.sending : c.send} <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
-        {sent && (
-          <p className="text-center text-sm text-muted-foreground">
-            {c.sent}{" "}
-            <a href={`mailto:${CONTACT.email}`} className="text-brand underline-offset-4 hover:underline">
-              {CONTACT.email}
-            </a>
+        {status === "invalid" && (
+          <p role="alert" className="text-center text-sm text-destructive">
+            {c.invalid}
           </p>
         )}
+        {status === "failed" && (
+          <div role="alert" className="rounded-2xl bg-secondary p-5 text-sm text-foreground">
+            <p>{c.failed}</p>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold text-brand">
+              <a href={mailto} className="underline-offset-4 hover:underline">
+                {c.failedEmail}
+              </a>
+              <a href={CONTACT.phoneHref} className="underline-offset-4 hover:underline">
+                {CONTACT.phone}
+              </a>
+            </div>
+          </div>
+        )}
+        <p className="text-center text-xs text-muted-foreground">
+          {c.privacyNote}{" "}
+          <Link to={L("/privacy")} className="underline underline-offset-4 hover:text-foreground">
+            {c.privacyLink}
+          </Link>
+        </p>
       </form>
     </div>
   );
@@ -94,11 +217,16 @@ function ContactForm() {
 
 function ContactDetails() {
   const c = useT().contactPage;
+  const lang = useLang();
   const L = useLocalePath();
   const items = [
     { icon: Mail, label: c.labelEmail, value: CONTACT.email, href: `mailto:${CONTACT.email}` },
     { icon: Phone, label: c.labelPhone, value: CONTACT.phone, href: CONTACT.phoneHref },
-    { icon: MapPin, label: c.labelOffice, value: CONTACT.address },
+    {
+      icon: MapPin,
+      label: c.labelOffice,
+      value: lang === "th" ? CONTACT.address : CONTACT.addressEn,
+    },
     { icon: Building2, label: c.labelCompany, value: c.companyValue },
     { icon: Hash, label: c.labelRegistration, value: CONTACT.registration },
   ];

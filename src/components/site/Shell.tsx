@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import sxMarkDark from "@/assets/sx-mark-dark.png";
 import sxMarkLight from "@/assets/sx-mark-light.png";
 import { CONTACT } from "@/lib/site-content";
+import type { Topic } from "@/lib/contact";
 import { SERVICES } from "@/lib/services";
 import { localePath, stripLocale, useLang, useLocalePath, useT } from "@/lib/i18n";
 
@@ -17,6 +18,13 @@ const NAV_KEYS = [
   { to: "/about", key: "about" },
   { to: "/contact", key: "contact" },
 ] as const;
+
+/** Search params that preselect the current page's service on the contact form. */
+export function useContactSearch(topic?: Topic) {
+  const path = stripLocale(useRouterState({ select: (s) => s.location.pathname }));
+  const found = topic ?? SERVICES.find((s) => s.path === path)?.key;
+  return found ? { topic: found } : {};
+}
 
 /** Soft lavender light wash + faint grid, echoing the company profile. */
 export function BackgroundFX() {
@@ -143,6 +151,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const t = useT();
   const L = useLocalePath();
+  const contactSearch = useContactSearch();
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
@@ -156,7 +165,7 @@ export function Nav() {
                 key={l.to}
                 to={L(l.to)}
                 className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                activeOptions={{ exact: true }}
+                activeOptions={{ exact: true, includeSearch: false }}
                 activeProps={{ className: "!text-foreground" }}
               >
                 {t.nav[l.key]}
@@ -171,7 +180,7 @@ export function Nav() {
             size="sm"
             className="hidden rounded-full bg-foreground px-5 text-background hover:bg-foreground/90 xl:inline-flex"
           >
-            <Link to={L("/contact")}>
+            <Link to={L("/contact")} search={contactSearch}>
               {t.nav.letsTalk} <ArrowRight className="ml-1 h-4 w-4" />
             </Link>
           </Button>
@@ -195,7 +204,7 @@ export function Nav() {
                   to={L(l.to)}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                  activeOptions={{ exact: true }}
+                  activeOptions={{ exact: true, includeSearch: false }}
                   activeProps={{ className: "!text-foreground bg-secondary" }}
                 >
                   {t.nav[l.key]}
@@ -219,7 +228,7 @@ export function Nav() {
               size="sm"
               className="mt-2 w-full rounded-full bg-foreground text-background hover:bg-foreground/90"
             >
-              <Link to={L("/contact")} onClick={() => setOpen(false)}>
+              <Link to={L("/contact")} search={contactSearch} onClick={() => setOpen(false)}>
                 {t.nav.letsTalk} <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
@@ -295,8 +304,13 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border/70">
-        <div className="mx-auto max-w-7xl px-6 py-5 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {CONTACT.companyEn} {t.footer.rights}
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-6 gap-y-2 px-6 py-5 text-xs text-muted-foreground">
+          <span>
+            © {new Date().getFullYear()} {CONTACT.companyEn} {t.footer.rights}
+          </span>
+          <Link to={L("/privacy")} className="hover:text-foreground">
+            {t.nav.privacy}
+          </Link>
         </div>
       </div>
     </footer>
@@ -445,7 +459,7 @@ export function Rule() {
   return <span className="my-3 block h-[3px] w-10 rounded-full bg-gradient-primary" />;
 }
 
-/** Buttons take a locale-neutral path ("/contact") and localize it. */
+/** Buttons take a locale-neutral path and localize it; "/contact" also carries the topic. */
 export function PrimaryButton({
   to,
   hash,
@@ -456,13 +470,14 @@ export function PrimaryButton({
   children: React.ReactNode;
 }) {
   const L = useLocalePath();
+  const contactSearch = useContactSearch();
   return (
     <Button
       asChild
       size="lg"
       className="rounded-full bg-gradient-primary px-7 text-white shadow-glow hover:opacity-90"
     >
-      <Link to={L(to)} hash={hash}>
+      <Link to={L(to)} hash={hash} search={to === "/contact" ? contactSearch : {}}>
         {children} <ArrowRight className="ml-1 h-4 w-4" />
       </Link>
     </Button>
@@ -508,6 +523,7 @@ export function CtaBand({
 }) {
   const t = useT();
   const L = useLocalePath();
+  const contactSearch = useContactSearch();
   return (
     <section className="mx-auto max-w-7xl px-6 pb-20">
       <div className="relative overflow-hidden rounded-[2rem] bg-gradient-ink text-white">
@@ -548,13 +564,42 @@ export function CtaBand({
             size="lg"
             className="mt-8 rounded-full bg-white px-7 text-[color:var(--brand-ink)] hover:bg-white/90"
           >
-            <Link to={L("/contact")}>
+            <Link to={L("/contact")} search={contactSearch}>
               {button ?? t.cta.button} <ArrowRight className="ml-1 h-4 w-4" />
             </Link>
           </Button>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Phone-size bar with the two ways to reach us; not needed on the contact page itself. */
+function MobileCta() {
+  const t = useT();
+  const L = useLocalePath();
+  const contactSearch = useContactSearch();
+  const path = stripLocale(useRouterState({ select: (s) => s.location.pathname }));
+  if (path === "/contact") return null;
+  return (
+    <>
+      <div aria-hidden className="h-20 md:hidden" />
+      <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-border/70 bg-background/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
+        <a
+          href={CONTACT.phoneHref}
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground"
+        >
+          <Phone className="h-4 w-4 text-brand" /> {t.nav.call}
+        </a>
+        <Link
+          to={L("/contact")}
+          search={contactSearch}
+          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-primary px-4 text-sm font-semibold text-white"
+        >
+          {t.nav.letsTalk} <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </>
   );
 }
 
@@ -565,6 +610,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       <Nav />
       <main className="relative overflow-x-clip">{children}</main>
       <Footer />
+      <MobileCta />
     </div>
   );
 }

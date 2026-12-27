@@ -33,6 +33,8 @@ export const CONTACT = {
   registration: "0105569101976",
   address:
     "เลขที่ 15 ห้อง A124 ซอยประดิพัทธ์ 17 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400",
+  addressEn:
+    "15 Room A124, Soi Pradiphat 17, Pradiphat Road, Phaya Thai, Phaya Thai, Bangkok 10400",
 };
 
 export const MOMENT_IMAGES = [momentScale, momentExecution, momentAi, momentGrowth];
